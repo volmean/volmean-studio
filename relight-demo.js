@@ -97,7 +97,7 @@
       gl.uniform1i(U(names[i]), i);
       if (++loaded === files.length) { root.classList.add("is-ready"); draw(); }
     };
-    img.src = "./assets/demo/" + f + ".webp?v=7";
+    img.src = "./assets/demo/" + f + ".webp?v=8";
   });
 
   function rgb(hex) {

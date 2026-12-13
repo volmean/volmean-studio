@@ -13,17 +13,17 @@
   <meta property="og:title" content="Volmean Studio — VFX passes from any video or photo" />
   <meta property="og:description" content="Editable VFX passes from a video clip or a still image, computed locally on your NVIDIA GPU. No uploads, no credits." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://volmean.github.io/volmean-studio/assets/og-card.png?v=5" />
+  <meta property="og:image" content="https://volmean.github.io/volmean-studio/assets/og-card.png?v=6" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Volmean Studio — VFX passes from any video or photo" />
   <meta name="twitter:description" content="Editable VFX passes from a video clip or a still image, computed locally on your NVIDIA GPU." />
-  <meta name="twitter:image" content="https://volmean.github.io/volmean-studio/assets/og-card.png?v=5" />
-  <meta name="theme-color" content="#070b16" />
-  <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon.png?v=2" />
-  <link rel="icon" href="./favicon.ico?v=2" sizes="any" />
-  <link rel="apple-touch-icon" href="./assets/app-icon.png?v=2" />
+  <meta name="twitter:image" content="https://volmean.github.io/volmean-studio/assets/og-card.png?v=6" />
+  <meta name="theme-color" content="#141413" />
+  <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon.png?v=3" />
+  <link rel="icon" href="./favicon.ico?v=3" sizes="any" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png?v=3" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,9 +31,9 @@
     "name": "Volmean Studio",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-    "softwareVersion": "3.10.35",
+    "softwareVersion": "3.10.38",
     "url": "https://volmean.github.io/volmean-studio/",
-    "image": "https://volmean.github.io/volmean-studio/assets/og-card.png?v=5",
+    "image": "https://volmean.github.io/volmean-studio/assets/og-card.png?v=6",
     "description": "Local Windows NVIDIA CUDA application that extracts editable VFX passes from video and still images for Blender, After Effects, Nuke and Fusion.",
     "offers": [
       { "@type": "Offer", "name": "Volmean Studio 01 (one-time purchase)", "price": "10.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" }
@@ -48,16 +48,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="bg-logos" aria-hidden="true">
-    <img src="./assets/app-icon.png?v=2" alt="" /><img src="./assets/app-icon.png?v=2" alt="" /><img src="./assets/app-icon.png?v=2" alt="" /><img src="./assets/app-icon.png?v=2" alt="" /><img src="./assets/app-icon.png?v=2" alt="" /><img src="./assets/app-icon.png?v=2" alt="" /><img src="./assets/app-icon.png?v=2" alt="" /><img src="./assets/app-icon.png?v=2" alt="" />
-  </div>
-
   <header id="siteHeader" class="site-header">
     <div class="wrap header-inner">
       <a href="#top" class="brand" aria-label="Volmean Studio, back to top">
-        <img src="./assets/app-icon-56.png?v=2" alt="" width="28" height="28" />
+        <img src="./assets/app-icon-56.png?v=3" alt="" width="28" height="28" />
         <span>Volmean Studio</span>
-        <span id="headerVerBadge" class="ver mono">v3.10.35</span>
+        <span id="headerVerBadge" class="ver mono">v3.10.38</span>
       </a>
       <nav id="siteNav" class="site-nav" aria-label="Primary">
         <a href="#passes">Passes</a>
@@ -80,7 +76,7 @@
     <!-- Hero + live pass player -->
     <section id="top" class="hero">
       <div class="wrap">
-        <p class="eyebrow mono">VOLMEAN STUDIO · <span id="heroVersionTag">v3.10.35</span> · WINDOWS · NVIDIA</p>
+        <p class="eyebrow mono">VOLMEAN STUDIO · <span id="heroVersionTag">v3.10.38</span> · WINDOWS · NVIDIA</p>
         <h1>Every pass you need,<br /><span class="grad-text">straight from video or photo.</span></h1>
         <p class="lead">Drop in a clip or a single image. Get base color, shading, normals, depth, line art and more as editable layers for Blender, After Effects, Nuke and Fusion. Everything runs on your own GPU: no uploads, no credits.</p>
         <div class="cta-row">
@@ -95,7 +91,7 @@
             <button type="button" class="clip-btn" aria-pressed="false" data-clip="live">Live action <span>· green screen</span></button>
           </div>
           <div class="player-stage">
-            <video id="passPlayer" src="./assets/demo/keyed.mp4?v=7" poster="./assets/demo/keyed.webp?v=7" muted loop playsinline autoplay preload="auto"></video>
+            <video id="passPlayer" src="./assets/demo/keyed.mp4?v=8" poster="./assets/demo/keyed.webp?v=8" muted loop playsinline autoplay preload="auto"></video>
             <span id="playerLabel" class="player-label mono">KEYED FOOTAGE</span>
             <button id="motionBtn" class="player-pause" type="button" aria-pressed="false">Pause videos</button>
           </div>
@@ -136,16 +132,16 @@
           <p class="sec-lead">Each tile below is the same export as above, looping. Nothing was painted over or retouched.</p>
         </div>
         <div class="pass-grid">
-          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4?v=7" poster="./assets/demo/base-color.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>The paint color with shadows lifted. Ink lines and flat paint stay as drawn; colored light stays in.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/shading.mp4?v=7" poster="./assets/demo/shading.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/normal.mp4?v=7" poster="./assets/demo/normal.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/depth.mp4?v=7" poster="./assets/demo/depth.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/line-art.mp4?v=7" poster="./assets/demo/line-art.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/curvature.mp4?v=7" poster="./assets/demo/curvature.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylized shading.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/ao.mp4?v=7" poster="./assets/demo/ao.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, worked out in 3D from the depth, so walls behind a character get no dark halo.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/position.mp4?v=7" poster="./assets/demo/position.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4?v=7" poster="./assets/demo/edge-matte.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge cleanup.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/alpha.mp4?v=7" poster="./assets/demo/alpha.webp?v=7" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4?v=8" poster="./assets/demo/base-color.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>The paint color with shadows lifted. Ink lines and flat paint stay as drawn; colored light stays in.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/shading.mp4?v=8" poster="./assets/demo/shading.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/normal.mp4?v=8" poster="./assets/demo/normal.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/depth.mp4?v=8" poster="./assets/demo/depth.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/line-art.mp4?v=8" poster="./assets/demo/line-art.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/curvature.mp4?v=8" poster="./assets/demo/curvature.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylized shading.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/ao.mp4?v=8" poster="./assets/demo/ao.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, worked out in 3D from the depth, so walls behind a character get no dark halo.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/position.mp4?v=8" poster="./assets/demo/position.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4?v=8" poster="./assets/demo/edge-matte.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge cleanup.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/alpha.mp4?v=8" poster="./assets/demo/alpha.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
         </div>
         <p class="also"><span class="mono">ALSO EXPORTS</span> Specular · Metallic · Motion Vectors · Clean Plate · Glow · 2.5D mesh (.GLB / .OBJ)</p>
         <p class="also"><span class="mono">LIVE ACTION ONLY</span> Roughness and Metallic describe real materials, so Anime mode leaves them out by default (a drawing has none). You can still switch them on; see Roughness on the live-action clip above.</p>
@@ -267,10 +263,8 @@
         <details class="models">
           <summary>AI models inside (all cleared for commercial use)</summary>
           <ul>
-            <li><span>Microsoft MoGe-2 Large — depth &amp; normals</span><span class="lic mono">MIT</span></li>
-            <li><span>Lotus-D v2.0 &amp; Normal v1.1 — video depth, light normals</span><span class="lic mono">Apache 2.0</span></li>
-            <li><span>Depth Anything 3 Mono Large — optional depth</span><span class="lic mono">Apache 2.0</span></li>
-            <li><span>StableNormal — optional high-detail normals (8 GB+)</span><span class="lic mono">Apache 2.0</span></li>
+            <li><span>Depth Anything 3 Mono Large — depth</span><span class="lic mono">Apache 2.0</span></li>
+            <li><span>Lotus-D Normal v1.1 &amp; v2.0 Disparity — normals, anime and video depth</span><span class="lic mono">Apache 2.0</span></li>
             <li><span>Marigold v1.1 Appearance &amp; Lighting — base color, roughness, metallic, shading</span><span class="lic mono">OpenRAIL++</span></li>
             <li><span>Anime2Sketch &amp; LaMa — line art, clean plate</span><span class="lic mono">MIT / Apache 2.0</span></li>
             <li><span>BiRefNet HR-Matting &amp; SAM — subject cutout, click-to-mask</span><span class="lic mono">MIT / Apache 2.0</span></li>
@@ -289,7 +283,7 @@
         <div class="spec-grid">
           <div class="spec"><span class="spec-k mono">SYSTEM</span><strong>Windows 10 / 11</strong><span>64-bit</span></div>
           <div class="spec"><span class="spec-k mono">GPU</span><strong>NVIDIA, 4 GB+ VRAM</strong><span>CUDA required</span></div>
-          <div class="spec"><span class="spec-k mono">DISK</span><strong>25 GB free</strong><span>App ~6 GB + models</span></div>
+          <div class="spec"><span class="spec-k mono">DISK</span><strong>25 GB free</strong><span>App ~6 GB + models ~9 GB</span></div>
           <div class="spec"><span class="spec-k mono">OFFLINE</span><strong>Up to 7 days</strong><span>License check at start and once a day</span></div>
         </div>
         <div class="tier-grid">
@@ -345,9 +339,9 @@
             <p class="pre-buy">Please review the <a href="#limits">known limitations</a> before buying.</p>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.35</span></div>
+            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.38</span></div>
             <p class="muted pre-dl">Available at launch. We'll email you when you can download it.</p>
-            <p class="muted dl-only"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.35_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-09</span></p>
+            <p class="muted dl-only"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.38_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-13</span></p>
             <ul class="checks">
               <li>Checks Windows, GPU and free space before installing</li>
               <li>Downloads models with automatic resume</li>
@@ -403,7 +397,7 @@
 
   <footer id="siteFooter" class="site-footer">
     <div class="wrap footer-inner">
-      <span class="footer-brand"><img src="./assets/app-icon-56.png?v=2" alt="" width="18" height="18" /> © 2026 Volmean Studio · Republic of Turkey · <span id="footerVersion" class="mono">v3.10.35</span></span>
+      <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="18" height="18" /> © 2026 Volmean Studio · Republic of Turkey · <span id="footerVersion" class="mono">v3.10.38</span></span>
       <span class="footer-links">
         <button class="dl-only" type="button" data-open-info="changelog">Changelog</button>
         <button type="button" data-open-info="privacy">Privacy</button>
@@ -433,6 +427,12 @@
       </div>
       <div class="modal-body">
         <div id="infoPanelChangelog" class="info-panel">
+          <h4 class="mono">v3.10.38</h4>
+          <ul><li>New default AI models, chosen by measuring them on Blender renders with known true depth and normals: Depth Anything 3 Mono Large for depth (error down from 10.2% to 7.5% of the subject's depth range) and Lotus-D for normals.</li><li>Lotus-D normals were mirrored left to right; fixed. StableNormal is removed.</li><li>Setup also downloads the anime depth model and the lighting model, so your first preview doesn't wait for them.</li></ul>
+          <h4 class="mono">v3.10.37</h4>
+          <ul><li>Position and Curvature are on by default.</li><li>The After Effects, Nuke and Fusion composites build the same layer stack.</li><li>If the engine stops on its own it restarts and the app tells you.</li></ul>
+          <h4 class="mono">v3.10.36</h4>
+          <ul><li>One-time Studio 01 license: one PC at a time, works offline for up to 7 days.</li><li>Anime / 2D Base Color flickers less. New Fix Colour tool: click a shadow tone, then the same paint in light.</li><li>Real Footage Base Color removes the light's colour much better (colour error on Blender test scenes roughly halved).</li><li>Depth and Position of cut-out clips stop at the matte. The Export, Models, Guide and Update windows work with the keyboard and screen readers.</li></ul>
           <h4 class="mono">v3.10.35</h4>
           <ul><li>Anime / 2D Base Color: pale paint in shadow stays pale instead of turning tan, and the top of Remove Original Shadows (86&ndash;100%) fades to the raw AI Base Color for heavy colored light.</li></ul>
           <h4 class="mono">v3.10.34</h4>

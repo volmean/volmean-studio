@@ -7,8 +7,8 @@
  * visitors a clean early-access / launch notification modal.
  */
 window.VOLMEAN_SITE_CONFIG = {
-  version: "3.10.38",
-  released: "2026-12-13",
+  version: "3.10.39",
+  released: "2026-12-14",
   edition: "Commercial Edition",
 
   // One-time purchase per numbered version: Studio 01 gets every update until Studio 02, then bug fixes.
@@ -40,7 +40,7 @@ window.VOLMEAN_SITE_CONFIG = {
   },
 
   installer: {
-    filename: "Volmean_Studio_v3.10.38_Setup.exe",
+    filename: "Volmean_Studio_v3.10.39_Setup.exe",
     sha256: "",
     sizeLabel: "Windows 10 / 11 (64-bit) Installer",
     note: "Resumable setup with NVIDIA GPU & disk pre-check"

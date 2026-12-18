@@ -74,13 +74,11 @@
     var p = plan();
     if (pricing.showPrice === false) {
       if ($("priceRow")) $("priceRow").style.display = "none";
-      if ($("heroPriceSpan")) $("heroPriceSpan").textContent = "";
     } else {
       setText("priceAmount", p.amount);
       if ($("pricePeriod")) $("pricePeriod").textContent = p.period || "";
       var badge = $("priceBadge");
       if (badge) { badge.hidden = !p.badge; if (p.badge) badge.textContent = p.badge; }
-      setText("heroPriceSpan", p.amount);
     }
     setText("priceLabel", p.note);
     bindLinks();

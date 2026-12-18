@@ -129,7 +129,7 @@
         <div class="sec-head">
           <p class="kicker mono">THE PASSES</p>
           <h2>One clip in. A full stack of layers out.</h2>
-          <p class="sec-lead">Each tile below is the same export as above, looping. Nothing was painted over or retouched.</p>
+          <p class="sec-lead">Each tile below is from the anime export above, looping. Nothing was painted over or retouched.</p>
         </div>
         <div class="pass-grid">
           <article class="pass-card"><video data-src="./assets/demo/base-color.mp4?v=8" poster="./assets/demo/base-color.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>The paint color with shadows lifted. Ink lines and flat paint stay as drawn; colored light stays in.</p></div></article>
@@ -138,7 +138,7 @@
           <article class="pass-card"><video data-src="./assets/demo/depth.mp4?v=8" poster="./assets/demo/depth.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
           <article class="pass-card"><video data-src="./assets/demo/line-art.mp4?v=8" poster="./assets/demo/line-art.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
           <article class="pass-card"><video data-src="./assets/demo/curvature.mp4?v=8" poster="./assets/demo/curvature.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylized shading.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/ao.mp4?v=8" poster="./assets/demo/ao.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, worked out in 3D from the depth, so walls behind a character get no dark halo.</p></div></article>
+          <article class="pass-card"><video data-src="./assets/demo/ao.mp4?v=8" poster="./assets/demo/ao.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, computed in 3D from depth, so walls behind a character get no dark halo.</p></div></article>
           <article class="pass-card"><video data-src="./assets/demo/position.mp4?v=8" poster="./assets/demo/position.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
           <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4?v=8" poster="./assets/demo/edge-matte.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge cleanup.</p></div></article>
           <article class="pass-card"><video data-src="./assets/demo/alpha.mp4?v=8" poster="./assets/demo/alpha.webp?v=8" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
@@ -226,7 +226,7 @@
 
         <div class="plugin-grid">
           <article class="card">
-            <div class="card-head"><h3>Blender add-on</h3><span class="tag mono">Blender 3.6 – 4.x+</span></div>
+            <div class="card-head"><h3>Blender add-on</h3><span class="tag mono">Blender 3.6+</span></div>
             <p>Turns an export folder into a relightable 2.5D plane with depth, normals and roughness wired up. Sidebar → Volmean Studio.</p>
             <a id="downloadBlenderBtn" href="./downloads/volmean_studio_addon.py" download="volmean_studio_addon.py" class="btn btn-primary btn-sm">Download add-on (.py)</a>
             <details class="howto">
@@ -305,7 +305,7 @@
             <p>Volmean Studio accelerates compositing work; it does not replace passes rendered from real 3D geometry. Please review the following before buying.</p>
           </div>
           <ul class="limits-list">
-            <li><strong>AI estimation, not measured geometry.</strong> Depth, normal and material passes are estimated from single 2D frames. Accuracy varies from shot to shot.</li>
+            <li><strong>AI estimation, not measured geometry.</strong> Depth, normal and material passes are AI-estimated from 2D footage rather than measured 3D geometry. Accuracy varies from shot to shot.</li>
             <li><strong>Demanding footage.</strong> Heavy motion blur, glass, smoke and high-noise video may produce artifacts or minor temporal flicker that need cleanup in compositing.</li>
             <li><strong>Source quality.</strong> Sharp, well-exposed footage and clips with a clean alpha channel give the most reliable results.</li>
             <li><strong>Windows and NVIDIA only.</strong> Volmean Studio requires Windows 10 or 11 and an NVIDIA GPU with CUDA. macOS, AMD and Intel graphics are not supported.</li>
@@ -319,7 +319,7 @@
       <div class="wrap">
         <div class="sec-head">
           <p class="kicker mono">PRICING</p>
-          <h2>Pay once. Every pass. Every update.</h2>
+          <h2>Pay once. Every pass. No subscription.</h2>
         </div>
         <div class="price-grid">
           <div class="card price-card">
@@ -370,7 +370,7 @@
           <details><summary>Can I download before buying?</summary><p><span class="pre-dl">Yes, once it launches. </span><span class="dl-only">Yes. </span>The installer is free to download and checks your Windows version, GPU and free space first. The app needs a license key to run.</p></details>
           <details><summary>Is my footage uploaded anywhere?</summary><p>No. Clips, passes, meshes and renders stay on your PC. The app goes online only to check your license key and to download its AI models and updates.</p></details>
           <details><summary>What if my connection drops during install?</summary><p>The installer and the built-in updater both resume from where they stopped.</p></details>
-          <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically. 6–8 GB runs every pass; 4–6 GB works with the lighter normal models.</p></details>
+          <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically. 6–8 GB runs every pass with Lotus-D normals; 4–6 GB uses reduced resolution, and NormalCrafter video normals work best on 8 GB+ cards.</p></details>
         </div>
         <div class="legal">
           <span class="muted"><span class="pre-dl">License, privacy and refunds</span><span class="dl-only">License, privacy, refunds and release notes</span></span>
@@ -509,7 +509,7 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=4.3.18"></script>
+  <script src="./app.js?v=4.3.19"></script>
   <script src="./relight-demo.js?v=3" defer></script>
 </body>
 </html>

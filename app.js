@@ -112,7 +112,7 @@
   function notice(kind) {
     var mail = links.supportEmail || "volmean@gmail.com";
     var p = plan();
-    var desc = p.product + (p.amount ? " (" + p.amount + ")" : "");
+    var desc = p.product;
     var subject;
     if (kind === "buy") {
       setText("noticeTitle", "Sales open soon");

@@ -31,7 +31,7 @@
     "name": "Volmean Studio",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-    "softwareVersion": "3.10.39",
+    "softwareVersion": "3.10.41",
     "url": "https://volmean.github.io/volmean-studio/",
     "image": "https://volmean.github.io/volmean-studio/assets/og-card.png?v=6",
     "description": "Local Windows NVIDIA CUDA application that extracts editable VFX passes from video and still images for Blender, After Effects, Nuke and Fusion.",
@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
   <link rel="stylesheet" href="./styles.css?v=4.3.20" />
-  <script src="./site-config.js?v=4.3.17"></script>
+  <script src="./site-config.js?v=4.3.18"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
       <a href="#top" class="brand" aria-label="Volmean Studio, back to top">
         <img src="./assets/app-icon-56.png?v=3" alt="" width="28" height="28" />
         <span>Volmean Studio</span>
-        <span id="headerVerBadge" class="ver mono">v3.10.39</span>
+        <span id="headerVerBadge" class="ver mono">v3.10.41</span>
       </a>
       <nav id="siteNav" class="site-nav" aria-label="Primary">
         <a href="#passes">Passes</a>
@@ -76,11 +76,11 @@
     <!-- Hero + live pass player -->
     <section id="top" class="hero">
       <div class="wrap">
-        <p class="eyebrow mono">VOLMEAN STUDIO · <span id="heroVersionTag">v3.10.39</span> · WINDOWS · NVIDIA</p>
+        <p class="eyebrow mono">VOLMEAN STUDIO · <span id="heroVersionTag">v3.10.41</span> · WINDOWS · NVIDIA</p>
         <h1>Every pass you need,<br /><span class="grad-text">straight from video or photo.</span></h1>
         <p class="lead">Drop in a clip or a single image. Get base color, shading, normals, depth, line art and more as editable layers for Blender, After Effects, Nuke and Fusion. Everything runs on your own GPU: no uploads, no credits.</p>
         <div class="cta-row">
-          <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span> · <span id="heroPriceSpan">$10</span></a>
+          <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span></a>
           <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
         </div>
         <p class="cta-note"><span class="pre-dl">Launching soon · Windows 10 / 11 with an NVIDIA GPU</span><span class="dl-only"><span class="soon-only">Sales open soon · </span>Free download · The app needs a license key to run</span></p>
@@ -261,13 +261,14 @@
         </div>
 
         <details class="models">
-          <summary>AI models inside (all cleared for commercial use)</summary>
+          <summary>AI models inside</summary>
           <ul>
             <li><span>Depth Anything 3 Mono Large — depth</span><span class="lic mono">Apache 2.0</span></li>
             <li><span>Lotus-D Normal v1.1 &amp; v2.0 Disparity — normals, anime and video depth</span><span class="lic mono">Apache 2.0</span></li>
+            <li><span>NormalCrafter — video normals</span><span class="lic mono">MIT code</span></li>
             <li><span>Marigold v1.1 Appearance &amp; Lighting — base color, roughness, metallic, shading</span><span class="lic mono">OpenRAIL++</span></li>
             <li><span>Anime2Sketch &amp; LaMa — line art, clean plate</span><span class="lic mono">MIT / Apache 2.0</span></li>
-            <li><span>BiRefNet HR-Matting &amp; SAM — subject cutout, click-to-mask</span><span class="lic mono">MIT / Apache 2.0</span></li>
+            <li><span>BiRefNet HR-Matting &amp; SAM 2.1 Hiera Large — subject cutout, click-to-mask &amp; video tracking</span><span class="lic mono">MIT / Apache 2.0</span></li>
           </ul>
         </details>
       </div>
@@ -283,7 +284,7 @@
         <div class="spec-grid">
           <div class="spec"><span class="spec-k mono">SYSTEM</span><strong>Windows 10 / 11</strong><span>64-bit</span></div>
           <div class="spec"><span class="spec-k mono">GPU</span><strong>NVIDIA, 4 GB+ VRAM</strong><span>CUDA required</span></div>
-          <div class="spec"><span class="spec-k mono">DISK</span><strong>25 GB free</strong><span>App ~6 GB + models ~9 GB</span></div>
+          <div class="spec"><span class="spec-k mono">DISK</span><strong>25 GB free</strong><span>App ~6 GB + models ~14 GB</span></div>
           <div class="spec"><span class="spec-k mono">OFFLINE</span><strong>Up to 7 days</strong><span>License check at start and once a day</span></div>
         </div>
         <div class="tier-grid">
@@ -339,12 +340,12 @@
             <p class="pre-buy">Please review the <a href="#limits">known limitations</a> before buying.</p>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.39</span></div>
+            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.41</span></div>
             <p class="muted pre-dl">Available at launch. We'll email you when you can download it.</p>
-            <p class="muted dl-only"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.39_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-14</span></p>
+            <p class="muted dl-only"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.41_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-18</span></p>
             <ul class="checks">
               <li>Checks Windows, GPU and free space before installing</li>
-              <li>Downloads models with automatic resume</li>
+              <li>Downloads all AI models inside the installer with automatic resume</li>
               <li>Clean uninstall, optionally keeping the model cache</li>
             </ul>
             <a id="downloadInstallerBtn" href="#pricing" class="btn btn-ghost btn-lg btn-block"><span class="buy-label" data-soon="Notify me when it's out">Download Setup.exe</span></a>
@@ -386,7 +387,7 @@
     <section id="start" class="section closing" aria-labelledby="startTitle">
       <div class="wrap narrow">
         <h2 id="startTitle">Try it on your own footage.</h2>
-        <p class="sec-lead">Windows 10 / 11 · NVIDIA GPU with 4 GB+ VRAM · one-time $10.</p>
+        <p class="sec-lead">Windows 10 / 11 · NVIDIA GPU with 4 GB+ VRAM · one-time purchase.</p>
         <div class="cta-row">
           <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span></a>
           <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
@@ -397,7 +398,7 @@
 
   <footer id="siteFooter" class="site-footer">
     <div class="wrap footer-inner">
-      <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="18" height="18" /> © 2026 Volmean Studio · Republic of Turkey · <span id="footerVersion" class="mono">v3.10.39</span></span>
+      <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="18" height="18" /> © 2026 Volmean Studio · Republic of Turkey · <span id="footerVersion" class="mono">v3.10.41</span></span>
       <span class="footer-links">
         <button class="dl-only" type="button" data-open-info="changelog">Changelog</button>
         <button type="button" data-open-info="privacy">Privacy</button>
@@ -427,14 +428,16 @@
       </div>
       <div class="modal-body">
         <div id="infoPanelChangelog" class="info-panel">
+          <h4 class="mono">v3.10.41</h4>
+          <ul><li>Click-to-mask now uses Meta SAM 2.1 Hiera Large Video Tracker for lower VRAM, faster tracking and steadier moving masks.</li><li>Added NormalCrafter video normals alongside Lotus-D Normal v1.1 for smoother temporal consistency across frames.</li><li>Removed redundant models and updated the installer to download all AI models inside Setup with a live progress bar and no terminal window.</li></ul>
           <h4 class="mono">v3.10.39</h4>
-          <ul><li>New look: a plain grey and white interface with the new logo, and no gradients.</li><li>Desktop and Start menu shortcuts show the new logo.</li><li>The After Effects panel uses the same colours and logo.</li></ul>
+          <ul><li>New look: a plain gray and white interface with the new logo, and no gradients.</li><li>Desktop and Start menu shortcuts show the new logo.</li><li>The After Effects panel uses the same colors and logo.</li></ul>
           <h4 class="mono">v3.10.38</h4>
           <ul><li>New default AI models, chosen by measuring them on Blender renders with known true depth and normals: Depth Anything 3 Mono Large for depth (error down from 10.2% to 7.5% of the subject's depth range) and Lotus-D for normals.</li><li>Lotus-D normals were mirrored left to right; fixed. StableNormal is removed.</li><li>Setup also downloads the anime depth model and the lighting model, so your first preview doesn't wait for them.</li></ul>
           <h4 class="mono">v3.10.37</h4>
           <ul><li>Position and Curvature are on by default.</li><li>The After Effects, Nuke and Fusion composites build the same layer stack.</li><li>If the engine stops on its own it restarts and the app tells you.</li></ul>
           <h4 class="mono">v3.10.36</h4>
-          <ul><li>One-time Studio 01 license: one PC at a time, works offline for up to 7 days.</li><li>Anime / 2D Base Color flickers less. New Fix Colour tool: click a shadow tone, then the same paint in light.</li><li>Real Footage Base Color removes the light's colour much better (colour error on Blender test scenes roughly halved).</li><li>Depth and Position of cut-out clips stop at the matte. The Export, Models, Guide and Update windows work with the keyboard and screen readers.</li></ul>
+          <ul><li>One-time Studio 01 license: one PC at a time, works offline for up to 7 days.</li><li>Anime / 2D Base Color flickers less. New Fix Colour tool: click a shadow tone, then the same paint in light.</li><li>Real Footage Base Color removes the light's color much better (color error on Blender test scenes roughly halved).</li><li>Depth and Position of cut-out clips stop at the matte. The Export, Models, Guide and Update windows work with the keyboard and screen readers.</li></ul>
           <h4 class="mono">v3.10.35</h4>
           <ul><li>Anime / 2D Base Color: pale paint in shadow stays pale instead of turning tan, and the top of Remove Original Shadows (86&ndash;100%) fades to the raw AI Base Color for heavy colored light.</li></ul>
           <h4 class="mono">v3.10.34</h4>
@@ -472,7 +475,7 @@
         </div>
         <div id="infoPanelRefund" class="info-panel" hidden>
           <ul>
-            <li><strong>One-time purchase.</strong> Volmean Studio 01 costs $10 once. There is no subscription and nothing to cancel.</li>
+            <li><strong>One-time purchase.</strong> Volmean Studio 01 is a single one-time payment. There is no subscription and nothing to cancel.</li>
             <li><strong>Your exports stay yours.</strong> Everything you make with the app is yours (EULA section 6.7).</li>
             <li><strong>Refunds &amp; invoices.</strong> Handled under the policy of the store you buy from. A refunded key is revoked and stops working at the app&rsquo;s next check (EULA section 3.3).</li>
             <li><strong>Help.</strong> Email <a href="mailto:volmean@gmail.com">volmean@gmail.com</a> with your receipt.</li>
@@ -506,7 +509,7 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=4.3.17"></script>
+  <script src="./app.js?v=4.3.18"></script>
   <script src="./relight-demo.js?v=3" defer></script>
 </body>
 </html>

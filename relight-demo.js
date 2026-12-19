@@ -1,5 +1,5 @@
-/* Volmean Studio site: "3D Light" demo. Relights one exported frame of the cat clip (Base Color + Normal + Depth +
-   Alpha passes) in the browser with WebGL, the same idea as the app's 3D Light tab in a smaller form. */
+/* Volmean Studio site: "3D Light" demo. Relights the cat clip (Base Color + Normal + Depth + Alpha packed into a
+   single 2x2 atlas video for zero-desync frame timing) live in the browser with WebGL. */
 (function () {
   "use strict";
   var root = document.getElementById("relightDemo");
@@ -21,15 +21,11 @@
   };
   var state = { preset: "studio", cel: false, x: 0.30, y: 0.26 };
 
-  // the passes are 960x540; the cat sits in the middle, so show a square crop around it
-  var CROP = [248 / 960, 0, 540 / 960, 1];
-
   var VS = "attribute vec2 p; varying vec2 uv; void main(){ uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
   var FS = [
     "precision mediump float;",
     "varying vec2 uv;",
-    "uniform sampler2D uBase, uNormal, uDepth, uAlpha;",
-    "uniform vec4 uCrop;",
+    "uniform sampler2D uAtlas;",
     "uniform vec3 uKeyPos, uKeyCol, uRimPos, uRimCol;",
     "uniform float uAmb, uCel;",
     "vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }",
@@ -38,12 +34,12 @@
     "  return smoothstep(0.16, 0.2, x) * 0.55 + smoothstep(0.62, 0.66, x) * 0.45;",
     "}",
     "void main(){",
-    "  vec2 t = uCrop.xy + uv * uCrop.zw;",
-    "  float a = texture2D(uAlpha, t).r;",
+    "  vec2 q = clamp(uv, 0.004, 0.996) * 0.5;",
+    "  float a = texture2D(uAtlas, q + vec2(0.5, 0.0)).r;",
     "  if (a < 0.004) { gl_FragColor = vec4(0.0); return; }",
-    "  vec3 base = lin(texture2D(uBase, t).rgb);",
-    "  vec3 n = normalize(texture2D(uNormal, t).rgb * 2.0 - 1.0);",
-    "  float z = texture2D(uDepth, t).r * 0.35;",
+    "  vec3 base = lin(texture2D(uAtlas, q + vec2(0.0, 0.5)).rgb);",
+    "  vec3 n = normalize(texture2D(uAtlas, q + vec2(0.5, 0.5)).rgb * 2.0 - 1.0);",
+    "  float z = texture2D(uAtlas, q).r * 0.35;",
     "  vec3 p = vec3(uv - 0.5, z);",
     "  vec3 lk = normalize(uKeyPos - p);",
     "  vec3 lr = normalize(uRimPos - p);",
@@ -79,26 +75,46 @@
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   function U(name) { return gl.getUniformLocation(prog, name); }
 
-  var names = ["uBase", "uNormal", "uDepth", "uAlpha"];
-  var files = ["base-color", "normal", "depth", "alpha"];
-  var loaded = 0;
-  files.forEach(function (f, i) {
-    var img = new Image();
-    img.onload = function () {
-      var tex = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE0 + i);
+  var tex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U("uAtlas"), 0);
+
+  var ready = false;
+  var dirty = false;
+  var visible = !("IntersectionObserver" in window);
+  var motionPaused = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var lastVidTime = -1;
+  var rafId = 0;
+
+  // 1) Instant first paint from frame-0 poster atlas
+  var poster = new Image();
+  poster.onload = function () {
+    if (lastVidTime < 0) {
+      gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.uniform1i(U(names[i]), i);
-      if (++loaded === files.length) { root.classList.add("is-ready"); draw(); }
-    };
-    img.src = "./assets/demo/" + f + ".webp?v=8";
-  });
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, poster);
+      ready = true;
+      root.classList.add("is-ready");
+      draw();
+    }
+  };
+  poster.src = "./assets/demo/relight-cat.webp?v=1";
+
+  // 2) Single looping atlas video synced across all four passes
+  var vid = document.createElement("video");
+  vid.muted = true;
+  vid.loop = true;
+  vid.playsInline = true;
+  vid.preload = "metadata";
+  vid.crossOrigin = "anonymous";
+  vid.src = "./assets/demo/relight-cat.mp4?v=1";
 
   function rgb(hex) {
     var n = parseInt(hex.slice(1), 16);
@@ -106,18 +122,16 @@
   }
   function scaled(hex, k) { return rgb(hex).map(function (c) { return c * k; }); }
 
-  var queued = false;
   function draw() {
-    queued = false;
-    if (loaded < files.length) return;
+    dirty = false;
+    if (!ready) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    if (w <= 0 || h <= 0) return;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);
     var p = PRESETS[state.preset];
-    // key light in front of the subject, where the dot is; rim light behind it on the other side
     var kx = state.x - 0.5, ky = 0.5 - state.y;
-    gl.uniform4f(U("uCrop"), CROP[0], CROP[1], CROP[2], CROP[3]);
     gl.uniform3f(U("uKeyPos"), kx * 2.2, ky * 2.2, 0.45);
     gl.uniform3fv(U("uKeyCol"), scaled(p.key, p.keyI * 1.3));
     gl.uniform3f(U("uRimPos"), (kx < 0 ? 1 : -1) * 1.5, 0.6, -0.2);
@@ -132,7 +146,68 @@
     dot.style.setProperty("--dot", p.key);
     stage.setAttribute("aria-valuetext", "Light " + Math.round(state.x * 100) + "% from the left, " + Math.round(state.y * 100) + "% from the top");
   }
-  function redraw() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+
+  function tick() {
+    rafId = 0;
+    var uploaded = false;
+    if (visible && !motionPaused && vid.readyState >= 2 && vid.currentTime !== lastVidTime) {
+      lastVidTime = vid.currentTime;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid);
+      ready = true;
+      root.classList.add("is-ready");
+      uploaded = true;
+    }
+    if (dirty || uploaded) draw();
+    if (visible && !motionPaused && !vid.paused) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function ensureLoop() {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function redraw() {
+    dirty = true;
+    ensureLoop();
+  }
+
+  function syncPlayback() {
+    if (visible && !motionPaused) {
+      var pr = vid.play();
+      if (pr && pr.then) {
+        pr.then(ensureLoop).catch(function () {});
+      }
+      ensureLoop();
+    } else {
+      vid.pause();
+    }
+  }
+
+  vid.addEventListener("loadeddata", function () {
+    if (visible && !motionPaused) ensureLoop();
+  });
+  vid.addEventListener("play", ensureLoop);
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        visible = entry.isIntersecting;
+        syncPlayback();
+      });
+    }, { threshold: 0.05 });
+    io.observe(root);
+  } else {
+    syncPlayback();
+  }
+
+  document.addEventListener("volmean:motion", function (e) {
+    motionPaused = !!(e.detail && e.detail.paused);
+    syncPlayback();
+  });
 
   function clamp(v) { return Math.max(0.02, Math.min(0.98, v)); }
   function moveTo(e) {

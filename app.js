@@ -247,6 +247,7 @@
       var b = $("motionBtn");
       if (b) { b.textContent = p ? "Play videos" : "Pause videos"; b.setAttribute("aria-pressed", p ? "true" : "false"); }
       motion.players.forEach(function (fn) { fn(p); });
+      document.dispatchEvent(new CustomEvent("volmean:motion", { detail: { paused: p } }));
     }
   };
 

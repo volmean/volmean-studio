@@ -234,8 +234,8 @@
   /* ---------- pass player ---------- */
   // Two sample clips. Each lists its folder, the file used for the "Footage" tab and the passes it has.
   var CLIPS = {
-    anime: { dir: "./assets/demo/", v: "?v=10", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "roughness": 1 } },
-    live: { dir: "./assets/demo/live/", v: "?v=9", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "line-art": 1 } }
+    anime: { dir: "./assets/demo/", v: "?v=11", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "roughness": 1 } },
+    live: { dir: "./assets/demo/live/", v: "?v=10", footage: "keyed", footageLabel: "KEYED FOOTAGE", noPass: { "line-art": 1 } }
   };
 
   // One control pauses every looping video on the page (WCAG 2.2.2). With reduced motion the page starts paused.

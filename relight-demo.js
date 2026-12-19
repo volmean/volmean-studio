@@ -1,5 +1,5 @@
-/* Volmean Studio site: "3D Light" demo. Relights the cat clip (Base Color + Normal + Depth + Alpha packed into a
-   single 2x2 atlas video for zero-desync frame timing) live in the browser with WebGL. */
+/* Volmean Studio site: "3D Light" demo. Relights the cat clip (Base Color + Normal + AO + Depth + Alpha packed into a
+   single 3x2 atlas video for zero-desync frame timing) live in the browser with WebGL. */
 (function () {
   "use strict";
   var root = document.getElementById("relightDemo");
@@ -34,20 +34,23 @@
     "  return smoothstep(0.16, 0.2, x) * 0.55 + smoothstep(0.62, 0.66, x) * 0.45;",
     "}",
     "void main(){",
-    "  vec2 q = clamp(uv, 0.004, 0.996) * 0.5;",
-    "  float a = texture2D(uAtlas, q + vec2(0.5, 0.0)).r;",
+    "  vec2 q = clamp(uv, 0.004, 0.996);",
+    "  float qx = q.x / 3.0;",
+    "  float qy = q.y * 0.5;",
+    "  float a = texture2D(uAtlas, vec2(qx + 1.0 / 3.0, qy)).r;",
     "  if (a < 0.004) { gl_FragColor = vec4(0.0); return; }",
-    "  vec3 base = lin(texture2D(uAtlas, q + vec2(0.0, 0.5)).rgb);",
-    "  vec3 n = normalize(texture2D(uAtlas, q + vec2(0.5, 0.5)).rgb * 2.0 - 1.0);",
-    "  float z = texture2D(uAtlas, q).r * 0.35;",
+    "  vec3 base = lin(texture2D(uAtlas, vec2(qx, qy + 0.5)).rgb);",
+    "  vec3 n = normalize(texture2D(uAtlas, vec2(qx + 1.0 / 3.0, qy + 0.5)).rgb * 2.0 - 1.0);",
+    "  float ao = texture2D(uAtlas, vec2(qx + 2.0 / 3.0, qy + 0.5)).r;",
+    "  float z = texture2D(uAtlas, vec2(qx, qy)).r * 0.35;",
     "  vec3 p = vec3(uv - 0.5, z);",
     "  vec3 lk = normalize(uKeyPos - p);",
     "  vec3 lr = normalize(uRimPos - p);",
     "  float dk = band(max(dot(n, lk), 0.0));",
     "  float dr = max(dot(n, lr), 0.0);",
     "  dr = uCel > 0.5 ? smoothstep(0.42, 0.46, dr) : dr * dr * dr;",
-    "  vec3 amb = vec3(uAmb) * (uCel > 0.5 ? vec3(0.78, 0.8, 1.0) : vec3(1.0));",
-    "  vec3 light = amb + uKeyCol * dk + uRimCol * dr * 1.2;",
+    "  vec3 amb = vec3(uAmb) * ao * (uCel > 0.5 ? vec3(0.78, 0.8, 1.0) : vec3(1.0));",
+    "  vec3 light = amb + (uKeyCol * dk + uRimCol * dr * 1.2) * mix(1.0, ao, 0.35);",
     "  vec3 c = base * light;",
     "  c = c / (1.0 + c * 0.2);",
     "  c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));",
@@ -105,7 +108,7 @@
       draw();
     }
   };
-  poster.src = "./assets/demo/relight-cat.webp?v=1";
+  poster.src = "./assets/demo/relight-cat.webp?v=2";
 
   // 2) Single looping atlas video synced across all four passes (kept in DOM so browsers decode/autoplay reliably)
   var vid = document.createElement("video");
@@ -120,7 +123,7 @@
   vid.playsInline = true;
   vid.preload = "auto";
   vid.style.cssText = "position:absolute;width:1px;height:1px;opacity:0.001;pointer-events:none;left:0;top:0;";
-  vid.src = "./assets/demo/relight-cat.mp4?v=1";
+  vid.src = "./assets/demo/relight-cat.mp4?v=2";
   root.appendChild(vid);
 
   function rgb(hex) {

@@ -110,7 +110,7 @@
   };
   poster.src = "./assets/demo/relight-cat.webp?v=3";
 
-  // 2) Single looping atlas video synced across all four passes (kept in DOM so browsers decode/autoplay reliably)
+  // 2) Single looping atlas video kept full-size in-viewport behind the canvas so browsers never suspend decoding
   var vid = document.createElement("video");
   vid.setAttribute("muted", "");
   vid.setAttribute("loop", "");
@@ -122,9 +122,10 @@
   vid.loop = true;
   vid.playsInline = true;
   vid.preload = "auto";
-  vid.style.cssText = "position:absolute;width:1px;height:1px;opacity:0.001;pointer-events:none;left:0;top:0;";
+  vid.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0.01;pointer-events:none;object-fit:cover;";
   vid.src = "./assets/demo/relight-cat.mp4?v=3";
-  root.appendChild(vid);
+  stage.insertBefore(vid, canvas);
+  vid.load();
 
   function rgb(hex) {
     var n = parseInt(hex.slice(1), 16);
@@ -157,29 +158,54 @@
     stage.setAttribute("aria-valuetext", "Light " + Math.round(state.x * 100) + "% from the left, " + Math.round(state.y * 100) + "% from the top");
   }
 
+  var vfcId = 0;
+
+  function uploadVideoFrame() {
+    if (!visible || motionPaused || vid.readyState < 2) return false;
+    try {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid);
+      lastVidTime = vid.currentTime;
+      ready = true;
+      root.classList.add("is-ready");
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function onVideoFrame() {
+    vfcId = 0;
+    if (uploadVideoFrame()) draw();
+    if (visible && !motionPaused && !vid.paused && vid.requestVideoFrameCallback) {
+      vfcId = vid.requestVideoFrameCallback(onVideoFrame);
+    }
+  }
+
+  function ensureVideoCallback() {
+    if (vid.requestVideoFrameCallback && !vfcId && visible && !motionPaused && !vid.paused) {
+      vfcId = vid.requestVideoFrameCallback(onVideoFrame);
+    }
+  }
+
   function tick() {
     rafId = 0;
     var uploaded = false;
     if (visible && !motionPaused && vid.readyState >= 2 && !vid.paused && vid.currentTime !== lastVidTime) {
-      try {
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid);
-        lastVidTime = vid.currentTime;
-        ready = true;
-        root.classList.add("is-ready");
-        uploaded = true;
-      } catch (_) {}
+      uploaded = uploadVideoFrame();
     }
     if (dirty || uploaded) draw();
     if (visible && !motionPaused && !vid.paused) {
       rafId = requestAnimationFrame(tick);
+      ensureVideoCallback();
     }
   }
 
   function ensureLoop() {
     if (!rafId) rafId = requestAnimationFrame(tick);
+    ensureVideoCallback();
   }
 
   function redraw() {
@@ -196,6 +222,10 @@
       ensureLoop();
     } else {
       vid.pause();
+      if (vfcId && vid.cancelVideoFrameCallback) {
+        vid.cancelVideoFrameCallback(vfcId);
+        vfcId = 0;
+      }
     }
   }
 

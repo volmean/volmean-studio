@@ -1,5 +1,5 @@
-/* Volmean Studio site: "3D Light" demo. Relights the cat clip (Base Color + Normal + AO + Depth + Alpha packed into a
-   single 3x2 atlas video for zero-desync frame timing) live in the browser with WebGL. */
+/* Volmean Studio site: "3D Light" demo. Relights one crisp frame of the cat clip (Base Color + Normal + AO + Depth +
+   Alpha packed into a single 3x2 WebP atlas) live in the browser with WebGL. */
 (function () {
   "use strict";
   var root = document.getElementById("relightDemo");
@@ -89,43 +89,19 @@
   gl.uniform1i(U("uAtlas"), 0);
 
   var ready = false;
-  var dirty = false;
-  var visible = !("IntersectionObserver" in window);
-  var motionPaused = false;
-  var lastVidTime = -1;
-  var rafId = 0;
+  var queued = false;
 
-  // 1) Instant first paint from frame-0 poster atlas
-  var poster = new Image();
-  poster.onload = function () {
-    if (lastVidTime < 0) {
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, poster);
-      ready = true;
-      root.classList.add("is-ready");
-      draw();
-    }
+  var atlas = new Image();
+  atlas.onload = function () {
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, atlas);
+    ready = true;
+    root.classList.add("is-ready");
+    draw();
   };
-  poster.src = "./assets/demo/relight-cat.webp?v=3";
-
-  // 2) Single looping atlas video kept full-size in-viewport behind the canvas so browsers never suspend decoding
-  var vid = document.createElement("video");
-  vid.setAttribute("muted", "");
-  vid.setAttribute("loop", "");
-  vid.setAttribute("playsinline", "");
-  vid.setAttribute("autoplay", "");
-  vid.setAttribute("preload", "auto");
-  vid.setAttribute("aria-hidden", "true");
-  vid.muted = true;
-  vid.loop = true;
-  vid.playsInline = true;
-  vid.preload = "auto";
-  vid.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0.001;pointer-events:none;object-fit:cover;";
-  vid.src = "./assets/demo/relight-cat.mp4?v=3";
-  stage.insertBefore(vid, canvas);
-  vid.load();
+  atlas.src = "./assets/demo/relight-cat.webp?v=3";
 
   function rgb(hex) {
     var n = parseInt(hex.slice(1), 16);
@@ -134,7 +110,7 @@
   function scaled(hex, k) { return rgb(hex).map(function (c) { return c * k; }); }
 
   function draw() {
-    dirty = false;
+    queued = false;
     if (!ready) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
@@ -157,100 +133,7 @@
     dot.style.setProperty("--dot", p.key);
     stage.setAttribute("aria-valuetext", "Light " + Math.round(state.x * 100) + "% from the left, " + Math.round(state.y * 100) + "% from the top");
   }
-
-  var vfcId = 0;
-
-  function uploadVideoFrame() {
-    if (!visible || motionPaused || vid.readyState < 2) return false;
-    try {
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid);
-      lastVidTime = vid.currentTime;
-      ready = true;
-      root.classList.add("is-ready");
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function onVideoFrame() {
-    vfcId = 0;
-    if (uploadVideoFrame()) draw();
-    if (visible && !motionPaused && !vid.paused && vid.requestVideoFrameCallback) {
-      vfcId = vid.requestVideoFrameCallback(onVideoFrame);
-    }
-  }
-
-  function ensureVideoCallback() {
-    if (vid.requestVideoFrameCallback && !vfcId && visible && !motionPaused && !vid.paused) {
-      vfcId = vid.requestVideoFrameCallback(onVideoFrame);
-    }
-  }
-
-  function tick() {
-    rafId = 0;
-    var uploaded = false;
-    if (visible && !motionPaused && vid.readyState >= 2 && !vid.paused && vid.currentTime !== lastVidTime) {
-      uploaded = uploadVideoFrame();
-    }
-    if (dirty || uploaded) draw();
-    if (visible && !motionPaused && !vid.paused) {
-      rafId = requestAnimationFrame(tick);
-      ensureVideoCallback();
-    }
-  }
-
-  function ensureLoop() {
-    if (!rafId) rafId = requestAnimationFrame(tick);
-    ensureVideoCallback();
-  }
-
-  function redraw() {
-    dirty = true;
-    ensureLoop();
-  }
-
-  function syncPlayback() {
-    if (visible && !motionPaused) {
-      var pr = vid.play();
-      if (pr && pr.then) {
-        pr.then(ensureLoop).catch(function () {});
-      }
-      ensureLoop();
-    } else {
-      vid.pause();
-      if (vfcId && vid.cancelVideoFrameCallback) {
-        vid.cancelVideoFrameCallback(vfcId);
-        vfcId = 0;
-      }
-    }
-  }
-
-  vid.addEventListener("loadeddata", syncPlayback);
-  vid.addEventListener("canplay", syncPlayback);
-  vid.addEventListener("playing", ensureLoop);
-  vid.addEventListener("play", ensureLoop);
-  vid.addEventListener("timeupdate", ensureLoop);
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        visible = entry.isIntersecting;
-        syncPlayback();
-      });
-    }, { threshold: 0.05 });
-    io.observe(root);
-  } else {
-    syncPlayback();
-  }
-
-  document.addEventListener("volmean:motion", function (e) {
-    motionPaused = !!(e.detail && e.detail.paused);
-    syncPlayback();
-  });
+  function redraw() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
 
   function clamp(v) { return Math.max(0.02, Math.min(0.98, v)); }
   function moveTo(e) {
@@ -264,7 +147,6 @@
     dragging = true;
     stage.setPointerCapture(e.pointerId);
     stage.classList.add("is-dragging");
-    if (visible && !motionPaused && vid.paused) syncPlayback();
     moveTo(e);
   });
   stage.addEventListener("pointermove", function (e) { if (dragging) moveTo(e); });

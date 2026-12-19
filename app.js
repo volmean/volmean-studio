@@ -37,8 +37,8 @@
   };
 
   var EULA_FALLBACK = [
-    "VOLMEAN STUDIO (COMMERCIAL EDITION) - END-USER LICENSE AGREEMENT",
-    "Seller: Volmean Studio | volmean@gmail.com | Republic of Turkey",
+    "VOLMEAN (COMMERCIAL EDITION) - END-USER LICENSE AGREEMENT",
+    "Seller: Volmean | volmean@gmail.com | Republic of Turkey",
     "",
     "1. One-time purchase of a numbered Studio Version, on one Windows PC at a time (movable).",
     "2. Key check at start and once a day; up to 7 days of offline use between checks.",
@@ -63,7 +63,7 @@
   }
   function plan() {
     return {
-      product: pricing.product || "Volmean Studio", amount: pricing.amount || "", period: pricing.period || "",
+      product: pricing.product || "Volmean", amount: pricing.amount || "", period: pricing.period || "",
       badge: pricing.badge || "", note: pricing.note || "", buyUrl: pricing.buyUrl || ""
     };
   }
@@ -118,8 +118,8 @@
       subject = p.product + " " + verTag() + " early access";
     } else {
       setText("noticeTitle", "Not released yet");
-      setText("noticeBody", "Volmean Studio isn't out yet, so there is nothing to download for now. Leave your email and we'll write the day it's released, or email us with any questions.");
-      subject = "Volmean Studio " + verTag() + " installer";
+      setText("noticeBody", "Volmean isn't out yet, so there is nothing to download for now. Leave your email and we'll write the day it's released, or email us with any questions.");
+      subject = "Volmean " + verTag() + " installer";
     }
     if ($("noticeMailBtn")) $("noticeMailBtn").href = "mailto:" + mail + "?subject=" + encodeURIComponent(subject);
     notifySubject = subject;
@@ -128,7 +128,7 @@
   }
 
   // Launch list: the address goes to FormSubmit's AJAX endpoint, which mails it to the support address.
-  var notifySubject = "Volmean Studio launch";
+  var notifySubject = "Volmean launch";
   function resetNotify() {
     var f = $("notifyForm");
     if (!f) return;

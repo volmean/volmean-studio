@@ -14,7 +14,7 @@ window.VOLMEAN_SITE_CONFIG = {
   // One-time purchase per numbered version: Studio 01 gets every update until Studio 02, then bug fixes.
   pricing: {
     showPrice: true,
-    product: "Volmean Studio 01",
+    product: "Volmean 01",
     amount: "$10",
     period: "one-time",
     badge: "Studio 01",

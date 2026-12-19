@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.26" />
+  <link rel="stylesheet" href="./styles.css?v=4.3.27" />
   <script src="./site-config.js?v=4.3.18"></script>
 </head>
 <body>
@@ -316,7 +316,18 @@
 
         <div class="plugin-grid">
           <article class="card">
-            <div class="card-head"><h3>Blender add-on</h3><span class="tag mono">Blender 3.6+</span></div>
+            <div class="card-head">
+              <div class="card-title-row">
+                <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="24" rx="5" fill="#1e1e1c" />
+                  <circle cx="13.2" cy="13.2" r="5.6" fill="none" stroke="#ea7600" stroke-width="2.4" />
+                  <circle cx="13.2" cy="13.2" r="2.2" fill="#265787" />
+                  <path d="M5.2 10.6h6.4M7.8 6.4l4.5 3.6" fill="none" stroke="#ea7600" stroke-width="2.1" stroke-linecap="round" />
+                </svg>
+                <h3>Blender add-on</h3>
+              </div>
+              <span class="tag mono">Blender 3.6+</span>
+            </div>
             <p>Turns an export folder into a relightable 2.5D plane with depth, normals and roughness wired up. Sidebar → Volmean Studio.</p>
             <a id="downloadBlenderBtn" href="./downloads/volmean_studio_addon.py" download="volmean_studio_addon.py" class="btn btn-primary btn-sm">Download add-on (.py)</a>
             <details class="howto">
@@ -329,7 +340,16 @@
             </details>
           </article>
           <article class="card">
-            <div class="card-head"><h3>After Effects panel</h3><span class="tag mono">AE CC 2019 – 2027</span></div>
+            <div class="card-head">
+              <div class="card-title-row">
+                <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="24" rx="5" fill="#00005b" />
+                  <text x="12" y="16" text-anchor="middle" fill="#9999ff" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.4">Ae</text>
+                </svg>
+                <h3>After Effects panel</h3>
+              </div>
+              <span class="tag mono">AE CC 2019 – 2027</span>
+            </div>
             <img class="card-shot" src="./assets/ae-panel.webp?v=2" width="335" height="369" loading="lazy" alt="The Volmean Studio panel in After Effects: export folder picker, Profile and Color switches, Relight and DOF toggles and the Build Relight Comp button" />
             <p>Dockable panel that builds the comp in one click. It reads the export's settings (profile, bit depth, frame rate), so Real Footage comes in at 32 bpc, and warns if Relight or DOF is missing its normal or depth pass. Includes data layers, depth of field and a 3D-light relight rig.</p>
             <a id="downloadAeBtn" href="./downloads/Volmean_Studio_AE_Panel.jsx" download="Volmean_Studio_AE_Panel.jsx" class="btn btn-primary btn-sm">Download panel (.jsx)</a>
@@ -342,7 +362,22 @@
             </details>
           </article>
           <article class="card">
-            <div class="card-head"><h3>Nuke &amp; Fusion</h3><span class="tag mono">Auto scripts</span></div>
+            <div class="card-head">
+              <div class="card-title-row">
+                <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="24" rx="5" fill="#171715" stroke="#f7c800" stroke-width="1.2" />
+                  <circle cx="12" cy="12" r="2.2" fill="#f7c800" />
+                  <path d="M12 5.2a6.8 6.8 0 0 1 5.9 3.4l-2.6 1.5a3.8 3.8 0 0 0-3.3-1.9zM18.1 15.1a6.8 6.8 0 0 1-5.9 3.7v-3a3.8 3.8 0 0 0 3.3-2.2zM5.9 15.1l2.6-1.5a3.8 3.8 0 0 0 3.3 2.2v3a6.8 6.8 0 0 1-5.9-3.7z" fill="#f7c800" />
+                </svg>
+                <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="24" rx="5" fill="#1c2026" />
+                  <path d="M12 4.5l6.8 11.8H5.2z" fill="none" stroke="#64b5f6" stroke-width="2" stroke-linejoin="round" />
+                  <circle cx="12" cy="12.5" r="2" fill="#ff7043" />
+                </svg>
+                <h3>Nuke &amp; Fusion</h3>
+              </div>
+              <span class="tag mono">Auto scripts</span>
+            </div>
             <p>Keep <strong>Nuke Setup</strong> or <strong>Fusion Setup</strong> ticked when exporting. Open the generated script next to the passes and the node tree is ready.</p>
             <div class="formats">
               <span class="chip mono">16-bit PNG</span><span class="chip mono">Multi-layer EXR</span><span class="chip mono">ProRes 4444</span><span class="chip mono">.GLB / .OBJ</span>

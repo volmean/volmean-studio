@@ -210,6 +210,8 @@ p { margin: 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .card > p { color: var(--tx-2); font-size: 0.9375rem; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.card-title-row { display: inline-flex; align-items: center; gap: 8px; }
+.app-logo { width: 22px; height: 22px; flex-shrink: 0; border-radius: 5px; display: inline-block; }
 .card-head h3 { font-size: 1.1875rem; }
 .card .btn { align-self: flex-start; }
 .card .btn-block { align-self: stretch; }

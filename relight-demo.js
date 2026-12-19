@@ -91,7 +91,7 @@
   var ready = false;
   var dirty = false;
   var visible = !("IntersectionObserver" in window);
-  var motionPaused = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var motionPaused = false;
   var lastVidTime = -1;
   var rafId = 0;
 
@@ -122,7 +122,7 @@
   vid.loop = true;
   vid.playsInline = true;
   vid.preload = "auto";
-  vid.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0.01;pointer-events:none;object-fit:cover;";
+  vid.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0.001;pointer-events:none;object-fit:cover;";
   vid.src = "./assets/demo/relight-cat.mp4?v=3";
   stage.insertBefore(vid, canvas);
   vid.load();

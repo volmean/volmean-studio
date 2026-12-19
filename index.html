@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.20" />
+  <link rel="stylesheet" href="./styles.css?v=4.3.26" />
   <script src="./site-config.js?v=4.3.18"></script>
 </head>
 <body>
@@ -78,7 +78,7 @@
       <div class="wrap">
         <p class="eyebrow mono">VOLMEAN STUDIO · <span id="heroVersionTag">v3.10.41</span> · WINDOWS · NVIDIA</p>
         <h1>Every pass you need,<br /><span class="grad-text">straight from video or photo.</span></h1>
-        <p class="lead">Drop in a clip or a single image. Get base color, shading, normals, depth, line art and more as editable layers for Blender, After Effects, Nuke and Fusion. Everything runs on your own GPU: no uploads, no credits.</p>
+        <p class="lead">Skip the repetitive setup between a raw clip and your comp. Drop in a video or photo and get base color, shading, normals, depth, AO and line art as editable layers for Blender, After Effects, Nuke and Fusion — 100% on your own GPU.</p>
         <div class="cta-row">
           <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span></a>
           <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
@@ -116,7 +116,7 @@
         <ul class="facts">
           <li><strong>100% local</strong><span>Your footage never leaves your PC</span></li>
           <li><strong>4 GB+ VRAM</strong><span>Low VRAM mode built in</span></li>
-          <li><strong>16-bit PNG · EXR · ProRes</strong><span>Comp-ready layers</span></li>
+          <li><strong>16-bit PNG · EXR · Alpha Video</strong><span>Comp-ready layers</span></li>
           <li><strong>Anime &amp; live action</strong><span>Separate tuned modes</span></li>
         </ul>
       </div>
@@ -156,34 +156,124 @@
           <h2 id="relightTitle">Move the light. Right here.</h2>
           <p class="sec-lead">This is the cat's Base Color, Normal, Depth and AO passes from the export above, lit live in your browser. The 3D Light tab in the app does the same on your own clips, frame by frame.</p>
         </div>
-        <div id="relightDemo" class="rl-demo">
-          <div class="rl-stage" tabindex="0" role="slider" aria-label="Light position. Drag, or use the arrow keys" aria-valuetext="Light position">
-            <canvas aria-hidden="true"></canvas>
-            <span class="rl-dot" aria-hidden="true"></span>
-            <span class="rl-hint mono" aria-hidden="true">DRAG TO MOVE THE LIGHT</span>
-            <p class="rl-fallback" hidden>Your browser has WebGL switched off, so the live demo can't run here.</p>
+        <div id="relightDemo" class="rl-demo rl-window">
+          <div class="rl-topbar" aria-hidden="true">
+            <div class="rl-brand">
+              <img src="./assets/app-icon-56.png?v=3" alt="" width="18" height="18" />
+              <span>Volmean Studio</span>
+              <span class="rl-ver mono">v3.10.41</span>
+            </div>
+            <span class="rl-view-tag mono">3D Light</span>
+            <div class="rl-status mono">
+              <span class="rl-gpu"><span class="rl-gpu-dot"></span>CUDA</span>
+            </div>
           </div>
-          <div class="rl-panel card">
-            <div class="rl-group">
-              <h3 class="rl-label mono">Lighting</h3>
-              <div class="rl-chips" role="group" aria-label="Lighting preset">
-                <button type="button" class="ptab" data-rl-preset="studio" aria-pressed="true">Studio</button>
-                <button type="button" class="ptab" data-rl-preset="sunset" aria-pressed="false">Sunset</button>
-                <button type="button" class="ptab" data-rl-preset="neon" aria-pressed="false">Neon</button>
-                <button type="button" class="ptab" data-rl-preset="moonlit" aria-pressed="false">Moonlit</button>
-                <button type="button" class="ptab" data-rl-preset="dramatic" aria-pressed="false">Dramatic</button>
+          <div class="rl-workspace">
+            <aside class="rl-sidebar" aria-hidden="true">
+              <div class="rl-side-card">
+                <div class="rl-step-head"><span class="rl-step-num">1</span><span>Source</span></div>
+                <div class="rl-media-row">
+                  <span class="rl-media-name">cat_anime.mp4</span>
+                  <span class="rl-media-spec mono">72f</span>
+                  <span class="rl-alpha-pill">Alpha</span>
+                </div>
+                <div class="rl-fake-frame">
+                  <div class="rl-slider-head"><span>Preview Frame</span><strong class="mono">18 / 72</strong></div>
+                  <div class="rl-fake-bar"><span></span></div>
+                </div>
+              </div>
+              <div class="rl-side-card">
+                <div class="rl-step-head"><span class="rl-step-num">2</span><span>Setup</span></div>
+                <div class="rl-sec-label">Footage Type</div>
+                <div class="rl-mode-group">
+                  <span class="rl-seg is-active">Anime / 2D</span>
+                  <span class="rl-seg">Real Footage</span>
+                </div>
+                <div class="rl-fake-check">
+                  <span class="rl-chk"></span>
+                  <span>Auto Subject Cutout</span>
+                </div>
+                <div class="rl-sec-label">AI Quality</div>
+                <div class="rl-mode-group rl-mode-group-3">
+                  <span class="rl-seg">Low</span>
+                  <span class="rl-seg is-active">Studio Pro</span>
+                  <span class="rl-seg">Ultra</span>
+                </div>
+              </div>
+              <div class="rl-fake-acc">
+                <span>Video settings</span>
+                <span class="rl-acc-meta mono">25%</span>
+              </div>
+              <div class="rl-fake-acc">
+                <span>Fine-tune settings</span>
+              </div>
+              <div class="rl-fake-export">Export Passes</div>
+            </aside>
+            <div class="rl-stage" tabindex="0" role="slider" aria-label="Light position. Drag, or use the arrow keys" aria-valuetext="Light position">
+              <canvas aria-hidden="true"></canvas>
+              <span class="rl-dot" aria-hidden="true"></span>
+              <span class="rl-hint mono" aria-hidden="true">DRAG TO MOVE KEY LIGHT</span>
+              <p class="rl-fallback" hidden>Your browser has WebGL switched off, so the live demo can't run here.</p>
+            </div>
+            <div class="rl-panel">
+              <div class="rl-sec-label">Shading style</div>
+              <div class="rl-mode-group" role="group" aria-label="Shading style">
+                <button type="button" class="rl-style-btn" data-rl-style="real" aria-pressed="true">Realistic</button>
+                <button type="button" class="rl-style-btn" data-rl-style="cel" aria-pressed="false">Anime (Cel)</button>
+              </div>
+
+              <div class="rl-sec-label">Presets</div>
+              <div class="rl-preset-chips" role="group" aria-label="Lighting preset">
+                <button type="button" class="rl-preset-btn" data-rl-preset="studio" aria-pressed="true">Studio</button>
+                <button type="button" class="rl-preset-btn" data-rl-preset="sunset" aria-pressed="false">Sunset</button>
+                <button type="button" class="rl-preset-btn" data-rl-preset="neon" aria-pressed="false">Neon</button>
+                <button type="button" class="rl-preset-btn" data-rl-preset="moonlit" aria-pressed="false">Moonlit</button>
+                <button type="button" class="rl-preset-btn" data-rl-preset="dramatic" aria-pressed="false">Dramatic</button>
+              </div>
+
+              <div class="rl-sec-label">Lights</div>
+              <div class="rl-light-list">
+                <div class="rl-light-row is-active">
+                  <span id="rlKeyDot" class="rl-light-dot"></span>
+                  <span class="rl-light-name">Key</span>
+                  <span id="rlCoords" class="rl-light-meta mono">X 30% · Y 26%</span>
+                </div>
+                <div class="rl-light-row" id="rlRimRow">
+                  <span id="rlRimDot" class="rl-light-dot"></span>
+                  <span class="rl-light-name">Rim</span>
+                  <label class="rl-switch" title="Toggle rim light">
+                    <input id="rlRimOn" type="checkbox" checked />
+                    <span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="rl-editor">
+                <div class="rl-editor-head">
+                  <strong>Key</strong>
+                  <button id="rlResetBtn" type="button" class="rl-mini-link">Reset</button>
+                </div>
+                <label class="rl-slider">
+                  <div class="rl-slider-head"><span>Intensity</span><strong id="rlIntVal">1.45</strong></div>
+                  <input id="rlInt" type="range" min="0" max="3" step="0.05" value="1.45" />
+                </label>
+                <label class="rl-color-row">
+                  <span>Light Color</span>
+                  <input id="rlColor" type="color" value="#fff2e0" />
+                </label>
+                <label class="rl-slider">
+                  <div class="rl-slider-head"><span>Light Depth (Z)</span><strong id="rlDepthZVal">0.45</strong></div>
+                  <input id="rlDepthZ" type="range" min="0.15" max="1.40" step="0.05" value="0.45" />
+                </label>
+                <label class="rl-slider">
+                  <div class="rl-slider-head"><span>Ambient</span><strong id="rlAmbVal">0.28</strong></div>
+                  <input id="rlAmb" type="range" min="0" max="0.60" step="0.02" value="0.28" />
+                </label>
               </div>
             </div>
-            <div class="rl-group">
-              <h3 class="rl-label mono">Shading style</h3>
-              <div class="rl-chips" role="group" aria-label="Shading style">
-                <button type="button" class="ptab" data-rl-style="real" aria-pressed="true">Realistic</button>
-                <button type="button" class="ptab" data-rl-style="cel" aria-pressed="false">Anime cel</button>
-              </div>
-            </div>
-            <p class="rl-note">A light version for the web: one key and one rim light. The app adds shadows cast from depth, up to eight lights, HDRI environments, and renders the whole clip as a ProRes 4444 video.</p>
           </div>
         </div>
+        <p class="rl-note">A light version for the web: one key and one rim light. The app adds shadows cast from depth, up to eight lights, HDRI environments, and renders the whole relit clip with alpha.</p>
       </div>
     </section>
 
@@ -219,7 +309,7 @@
           <h2>From clip to comp in three steps.</h2>
         </div>
         <ol class="steps">
-          <li><span class="step-num mono">01</span><h3>Load your clip or image</h3><p>MP4, ProRes 4444 with alpha, a PNG sequence, or a single image (PNG, JPG, TIFF, WebP). Pick Anime or Real Footage mode.</p></li>
+          <li><span class="step-num mono">01</span><h3>Load your clip or image</h3><p>MP4, MOV with alpha, a PNG sequence, or a single image (PNG, JPG, TIFF, WebP). Pick Anime or Real Footage mode.</p></li>
           <li><span class="step-num mono">02</span><h3>Choose passes &amp; export</h3><p>Preview any frame, then export the whole shot. Long exports resume if interrupted.</p></li>
           <li><span class="step-num mono">03</span><h3>Open in your app</h3><p>Free plugins for Blender and After Effects; Nuke and Fusion scripts are written into every export.</p></li>
         </ol>
@@ -385,27 +475,51 @@
 
     <!-- Closing call to action -->
     <section id="start" class="section closing" aria-labelledby="startTitle">
-      <div class="wrap narrow">
-        <h2 id="startTitle">Try it on your own footage.</h2>
-        <p class="sec-lead">Windows 10 / 11 · NVIDIA GPU with 4 GB+ VRAM · one-time purchase.</p>
-        <div class="cta-row">
-          <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span></a>
-          <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
+      <div class="wrap">
+        <div class="cta-banner">
+          <p class="kicker mono">STUDIO 01</p>
+          <h2 id="startTitle">Try it on your own footage.</h2>
+          <p class="sec-lead">Windows 10 / 11 · NVIDIA GPU with 4 GB+ VRAM · one-time purchase.</p>
+          <div class="cta-row">
+            <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span></a>
+            <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
+          </div>
+          <p class="cta-trust mono">One-time license · No subscription · 100% local on your GPU</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer id="siteFooter" class="site-footer">
-    <div class="wrap footer-inner">
-      <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="18" height="18" /> © 2026 Volmean Studio · Republic of Turkey · <span id="footerVersion" class="mono">v3.10.41</span></span>
-      <span class="footer-links">
-        <button class="dl-only" type="button" data-open-info="changelog">Changelog</button>
-        <button type="button" data-open-info="privacy">Privacy</button>
-        <button type="button" data-open-info="refund">Refunds</button>
-        <button id="footerEulaBtn" type="button">EULA</button>
-        <a id="footerSupportLink" href="mailto:volmean@gmail.com">Support</a>
-      </span>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-id">
+          <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="20" height="20" /> <strong>Volmean Studio</strong> <span id="footerVersion" class="mono ver">v3.10.41</span></span>
+          <p class="footer-tag">Local VFX pass extraction &amp; 3D relighting for Windows + NVIDIA GPUs.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Footer">
+          <div class="footer-col">
+            <span class="mono footer-col-h">Product</span>
+            <a href="#passes">Passes</a>
+            <a href="#relight">3D Light</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#pricing">Pricing</a>
+          </div>
+          <div class="footer-col">
+            <span class="mono footer-col-h">Legal &amp; Support</span>
+            <button class="dl-only" type="button" data-open-info="changelog">Changelog</button>
+            <button type="button" data-open-info="privacy">Privacy</button>
+            <button type="button" data-open-info="refund">Refunds</button>
+            <button id="footerEulaBtn" type="button">EULA</button>
+            <a id="footerSupportLink" href="mailto:volmean@gmail.com">Support</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">VOLMEAN STUDIO</div>
+      <div class="footer-meta">
+        <span>© 2026 Volmean Studio</span>
+        <span class="mono">No uploads · No credits</span>
+      </div>
     </div>
   </footer>
 
@@ -510,6 +624,6 @@
   </dialog>
 
   <script src="./app.js?v=4.3.20"></script>
-  <script src="./relight-demo.js?v=10" defer></script>
+  <script src="./relight-demo.js?v=16" defer></script>
 </body>
 </html>

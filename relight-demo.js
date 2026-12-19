@@ -7,6 +7,19 @@
   var canvas = root.querySelector("canvas");
   var stage = root.querySelector(".rl-stage");
   var dot = root.querySelector(".rl-dot");
+  var coords = root.querySelector("#rlCoords");
+  var keyDot = root.querySelector("#rlKeyDot");
+  var rimDot = root.querySelector("#rlRimDot");
+  var rimRow = root.querySelector("#rlRimRow");
+  var rimOnInput = root.querySelector("#rlRimOn");
+  var intInput = root.querySelector("#rlInt");
+  var intVal = root.querySelector("#rlIntVal");
+  var colorInput = root.querySelector("#rlColor");
+  var depthZInput = root.querySelector("#rlDepthZ");
+  var depthZVal = root.querySelector("#rlDepthZVal");
+  var ambInput = root.querySelector("#rlAmb");
+  var ambVal = root.querySelector("#rlAmbVal");
+  var resetBtn = root.querySelector("#rlResetBtn");
   var fallback = root.querySelector(".rl-fallback");
   var gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
   if (!gl) { fallback.hidden = false; canvas.hidden = true; dot.hidden = true; return; }
@@ -19,7 +32,41 @@
     moonlit: { amb: 0.16, key: "#9cc4ff", keyI: 1.35, rim: "#d8ebff", rimI: 1.1, x: 0.76, y: 0.18 },
     dramatic: { amb: 0.08, key: "#ffe6c7", keyI: 2.25, rim: "#ffffff", rimI: 1.55, x: 0.12, y: 0.30 }
   };
-  var state = { preset: "studio", cel: false, x: 0.30, y: 0.26 };
+  var state = {
+    preset: "studio",
+    cel: false,
+    x: 0.30,
+    y: 0.26,
+    keyCol: PRESETS.studio.key,
+    keyI: PRESETS.studio.keyI,
+    keyZ: 0.45,
+    amb: PRESETS.studio.amb,
+    rimOn: true
+  };
+
+  function setRangeFill(el) {
+    if (!el) return;
+    var min = parseFloat(el.min) || 0;
+    var max = parseFloat(el.max) || 1;
+    var val = parseFloat(el.value) || 0;
+    var pct = Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100));
+    el.style.setProperty("--p", pct.toFixed(1) + "%");
+  }
+
+  function syncControls() {
+    var p = PRESETS[state.preset];
+    if (intInput) { intInput.value = state.keyI.toFixed(2); setRangeFill(intInput); }
+    if (intVal) intVal.textContent = state.keyI.toFixed(2);
+    if (colorInput) colorInput.value = state.keyCol;
+    if (depthZInput) { depthZInput.value = state.keyZ.toFixed(2); setRangeFill(depthZInput); }
+    if (depthZVal) depthZVal.textContent = state.keyZ.toFixed(2);
+    if (ambInput) { ambInput.value = state.amb.toFixed(2); setRangeFill(ambInput); }
+    if (ambVal) ambVal.textContent = state.amb.toFixed(2);
+    if (rimOnInput) rimOnInput.checked = state.rimOn;
+    if (rimRow) rimRow.classList.toggle("is-off", !state.rimOn);
+    if (keyDot) keyDot.style.color = state.keyCol;
+    if (rimDot) rimDot.style.color = p.rim;
+  }
 
   var VS = "attribute vec2 p; varying vec2 uv; void main(){ uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
   var FS = [
@@ -31,7 +78,7 @@
     "vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }",
     "float band(float x){",
     "  if (uCel < 0.5) return pow(x, 1.3);",
-    "  return smoothstep(0.16, 0.2, x) * 0.55 + smoothstep(0.62, 0.66, x) * 0.45;",
+    "  return smoothstep(0.175, 0.185, x) * 0.55 + smoothstep(0.635, 0.645, x) * 0.45;",
     "}",
     "void main(){",
     "  vec2 q = clamp(uv, 0.004, 0.996);",
@@ -48,7 +95,7 @@
     "  vec3 lr = normalize(uRimPos - p);",
     "  float dk = band(max(dot(n, lk), 0.0));",
     "  float dr = max(dot(n, lr), 0.0);",
-    "  dr = uCel > 0.5 ? smoothstep(0.42, 0.46, dr) : dr * dr * dr;",
+    "  dr = uCel > 0.5 ? smoothstep(0.435, 0.445, dr) : dr * dr * dr;",
     "  vec3 amb = vec3(uAmb) * ao * (uCel > 0.5 ? vec3(0.78, 0.8, 1.0) : vec3(1.0));",
     "  vec3 light = amb + (uKeyCol * dk + uRimCol * dr * 1.2) * mix(1.0, ao, 0.35);",
     "  vec3 c = base * light;",
@@ -101,7 +148,7 @@
     root.classList.add("is-ready");
     draw();
   };
-  atlas.src = "./assets/demo/relight-cat.webp?v=3";
+  atlas.src = "./assets/demo/relight-cat.webp?v=5";
 
   function rgb(hex) {
     var n = parseInt(hex.slice(1), 16);
@@ -119,18 +166,19 @@
     gl.viewport(0, 0, w, h);
     var p = PRESETS[state.preset];
     var kx = state.x - 0.5, ky = 0.5 - state.y;
-    gl.uniform3f(U("uKeyPos"), kx * 2.2, ky * 2.2, 0.45);
-    gl.uniform3fv(U("uKeyCol"), scaled(p.key, p.keyI * 1.3));
-    gl.uniform3f(U("uRimPos"), (kx < 0 ? 1 : -1) * 1.5, 0.6, -0.2);
-    gl.uniform3fv(U("uRimCol"), scaled(p.rim, p.rimI));
-    gl.uniform1f(U("uAmb"), p.amb * 0.5);
+    gl.uniform3f(U("uKeyPos"), kx * 2.2, ky * 2.2, state.keyZ);
+    gl.uniform3fv(U("uKeyCol"), scaled(state.keyCol, state.keyI * 1.3));
+    gl.uniform3f(U("uRimPos"), -Math.tanh(kx * 3.5) * 1.5, 0.6, -0.2);
+    gl.uniform3fv(U("uRimCol"), scaled(p.rim, state.rimOn ? p.rimI : 0));
+    gl.uniform1f(U("uAmb"), state.amb * 0.5);
     gl.uniform1f(U("uCel"), state.cel ? 1 : 0);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     dot.style.left = (state.x * 100) + "%";
     dot.style.top = (state.y * 100) + "%";
-    dot.style.setProperty("--dot", p.key);
+    dot.style.setProperty("--dot", state.keyCol);
+    if (coords) coords.textContent = "X " + Math.round(state.x * 100) + "% · Y " + Math.round(state.y * 100) + "%";
     stage.setAttribute("aria-valuetext", "Light " + Math.round(state.x * 100) + "% from the left, " + Math.round(state.y * 100) + "% from the top");
   }
   function redraw() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
@@ -163,13 +211,25 @@
     redraw();
   });
 
+  function applyPreset(name) {
+    state.preset = name;
+    var p = PRESETS[name];
+    state.x = p.x;
+    state.y = p.y;
+    state.keyCol = p.key;
+    state.keyI = p.keyI;
+    state.keyZ = 0.45;
+    state.amb = p.amb;
+    state.rimOn = true;
+    syncControls();
+    redraw();
+  }
+
   root.querySelectorAll("[data-rl-preset]").forEach(function (b) {
     b.addEventListener("click", function () {
-      state.preset = b.getAttribute("data-rl-preset");
-      var p = PRESETS[state.preset];
-      state.x = p.x; state.y = p.y;
+      var name = b.getAttribute("data-rl-preset");
       root.querySelectorAll("[data-rl-preset]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-      redraw();
+      applyPreset(name);
     });
   });
   root.querySelectorAll("[data-rl-style]").forEach(function (b) {
@@ -179,5 +239,34 @@
       redraw();
     });
   });
+  if (intInput) intInput.addEventListener("input", function () {
+    state.keyI = parseFloat(intInput.value);
+    syncControls();
+    redraw();
+  });
+  if (colorInput) colorInput.addEventListener("input", function () {
+    state.keyCol = colorInput.value;
+    syncControls();
+    redraw();
+  });
+  if (depthZInput) depthZInput.addEventListener("input", function () {
+    state.keyZ = parseFloat(depthZInput.value);
+    syncControls();
+    redraw();
+  });
+  if (ambInput) ambInput.addEventListener("input", function () {
+    state.amb = parseFloat(ambInput.value);
+    syncControls();
+    redraw();
+  });
+  if (rimOnInput) rimOnInput.addEventListener("change", function () {
+    state.rimOn = rimOnInput.checked;
+    syncControls();
+    redraw();
+  });
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    applyPreset(state.preset);
+  });
+  syncControls();
   window.addEventListener("resize", redraw);
 })();

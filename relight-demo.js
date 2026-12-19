@@ -108,7 +108,7 @@
       draw();
     }
   };
-  poster.src = "./assets/demo/relight-cat.webp?v=2";
+  poster.src = "./assets/demo/relight-cat.webp?v=3";
 
   // 2) Single looping atlas video synced across all four passes (kept in DOM so browsers decode/autoplay reliably)
   var vid = document.createElement("video");
@@ -123,7 +123,7 @@
   vid.playsInline = true;
   vid.preload = "auto";
   vid.style.cssText = "position:absolute;width:1px;height:1px;opacity:0.001;pointer-events:none;left:0;top:0;";
-  vid.src = "./assets/demo/relight-cat.mp4?v=2";
+  vid.src = "./assets/demo/relight-cat.mp4?v=3";
   root.appendChild(vid);
 
   function rgb(hex) {

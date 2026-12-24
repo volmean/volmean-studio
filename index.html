@@ -31,7 +31,7 @@
     "name": "Volmean",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-    "softwareVersion": "3.10.49",
+    "softwareVersion": "3.10.50",
     "url": "https://volmean.github.io/volmean-studio/",
     "image": "https://volmean.github.io/volmean-studio/assets/og-card.png?v=6",
     "description": "Local Windows NVIDIA CUDA application that extracts editable VFX passes from video and still images for Blender, After Effects, Nuke and Fusion.",
@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
   <link rel="stylesheet" href="./styles.css?v=4.3.28" />
-  <script src="./site-config.js?v=4.3.24"></script>
+  <script src="./site-config.js?v=4.3.26"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
       <a href="#top" class="brand" aria-label="Volmean, back to top">
         <img src="./assets/app-icon-56.png?v=3" alt="" width="28" height="28" />
         <span>Volmean</span>
-        <span id="headerVerBadge" class="ver mono">v3.10.49</span>
+        <span id="headerVerBadge" class="ver mono">v3.10.50</span>
       </a>
       <nav id="siteNav" class="site-nav" aria-label="Primary">
         <a href="#passes">Passes</a>
@@ -76,7 +76,7 @@
     <!-- Hero + live pass player -->
     <section id="top" class="hero">
       <div class="wrap">
-        <p class="eyebrow mono">VOLMEAN · <span id="heroVersionTag">v3.10.49</span> · WINDOWS · NVIDIA</p>
+        <p class="eyebrow mono">VOLMEAN · <span id="heroVersionTag">v3.10.50</span> · WINDOWS · NVIDIA</p>
         <h1>Every pass you need,<br /><span class="grad-text">straight from video or photo.</span></h1>
         <p class="lead">Skip the repetitive setup between a raw clip and your comp. Drop in a video or photo and get base color, shading, normals, depth, AO and line art as editable layers for Blender, After Effects, Nuke and Fusion — 100% on your own GPU.</p>
         <div class="cta-row">
@@ -161,7 +161,7 @@
             <div class="rl-brand">
               <img src="./assets/app-icon-56.png?v=3" alt="" width="18" height="18" />
               <span>Volmean</span>
-              <span class="rl-ver mono">v3.10.49</span>
+              <span class="rl-ver mono">v3.10.50</span>
             </div>
             <span class="rl-view-tag mono">3D Light</span>
             <div class="rl-status mono">
@@ -388,8 +388,8 @@
           <summary>AI models inside</summary>
           <ul>
             <li><span>Depth Anything 3 Mono Large — depth</span><span class="lic mono">Apache 2.0</span></li>
-            <li><span>Lotus-D Normal v1.1 &amp; v2.0 Disparity — normals, anime and video depth</span><span class="lic mono">Apache 2.0</span></li>
-            <li><span>NormalCrafter — video normals</span><span class="lic mono">MIT code</span></li>
+            <li><span>Lotus-D Normal v1.1 &amp; v2.0 Disparity — anime normals, anime and video depth</span><span class="lic mono">Apache 2.0</span></li>
+            <li><span>NormalCrafter — real-footage normals</span><span class="lic mono">MIT code</span></li>
             <li><span>Marigold v1.1 Appearance &amp; Lighting — base color, roughness, metallic, shading</span><span class="lic mono">OpenRAIL++</span></li>
             <li><span>Anime2Sketch &amp; LaMa — line art, clean plate</span><span class="lic mono">MIT / Apache 2.0</span></li>
             <li><span>BiRefNet HR-Matting &amp; SAM 2.1 Hiera Large — subject cutout, click-to-mask &amp; video tracking</span><span class="lic mono">MIT / Apache 2.0</span></li>
@@ -464,9 +464,9 @@
             <p class="pre-buy">Please review the <a href="#limits">known limitations</a> before buying.</p>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.49</span></div>
+            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.50</span></div>
             <p class="muted pre-dl">Available at launch. We'll email you when you can download it.</p>
-            <p class="muted dl-only"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.49_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-24</span></p>
+            <p class="muted dl-only"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.50_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-24</span></p>
             <ul class="checks">
               <li>Checks Windows, GPU and free space before installing</li>
               <li>Downloads all AI models inside the installer with automatic resume</li>
@@ -494,7 +494,7 @@
           <details><summary>Can I download before buying?</summary><p><span class="pre-dl">Yes, once it launches. </span><span class="dl-only">Yes. </span>The installer is free to download and checks your Windows version, GPU and free space first. The app needs a license key to run.</p></details>
           <details><summary>Is my footage uploaded anywhere?</summary><p>No. Clips, passes, meshes and renders stay on your PC. The app goes online only to check your license key and to download its AI models and updates.</p></details>
           <details><summary>What if my connection drops during install?</summary><p>The installer and the built-in updater both resume from where they stopped.</p></details>
-          <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically. 6–8 GB runs every pass with Lotus-D normals; 4–6 GB uses reduced resolution, and NormalCrafter video normals work best on 8 GB+ cards.</p></details>
+          <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically. 6–8 GB runs every pass; 4–6 GB uses reduced resolution. For real footage, cards with 8 GB or more make the normals with NormalCrafter, smaller ones with Lotus-D.</p></details>
         </div>
         <div class="legal">
           <span class="muted"><span class="pre-dl">License, privacy and refunds</span><span class="dl-only">License, privacy, refunds and release notes</span></span>
@@ -528,7 +528,7 @@
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-id">
-          <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="20" height="20" /> <strong>Volmean</strong> <span id="footerVersion" class="mono ver">v3.10.49</span></span>
+          <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="20" height="20" /> <strong>Volmean</strong> <span id="footerVersion" class="mono ver">v3.10.50</span></span>
           <p class="footer-tag">Local VFX pass extraction &amp; 3D relighting for Windows + NVIDIA GPUs.</p>
         </div>
         <nav class="footer-cols" aria-label="Footer">
@@ -576,6 +576,8 @@
       </div>
       <div class="modal-body">
         <div id="infoPanelChangelog" class="info-panel">
+          <h4 class="mono">v3.10.50</h4>
+          <ul><li>Real Footage: Normal flickers less and is closer to the real surface. NormalCrafter now looks at many frames of a shot together and is the new default on graphics cards with 8 GB or more; Curvature is steadier too.</li><li>An export with the standard passes takes about 6% longer. Anime and smaller cards keep Lotus-D, and you can still choose it for Real Footage.</li></ul>
           <h4 class="mono">v3.10.49</h4>
           <ul><li>Anime: Shading no longer leaves black holes where the eyes are: they now carry the light of the face around them.</li><li>Anime: Emissive finds three times as many of the lamps, neon signs, fires and glowing energy in a shot, and far less often mistakes sunset clouds, blades, blond hair or brightly lit faces for lights (Pro and Ultra).</li></ul>
           <h4 class="mono">v3.10.48</h4>

@@ -38,7 +38,7 @@
 
   var EULA_FALLBACK = [
     "VOLMEAN (COMMERCIAL EDITION) - END-USER LICENSE AGREEMENT",
-    "Seller: Volmean | volmean@gmail.com | Republic of Turkey",
+    "Seller: Volmean | volmean@gmail.com",
     "",
     "1. One-time purchase of a numbered Studio Version, on one Windows PC at a time (movable).",
     "2. Key check at start and once a day; up to 7 days of offline use between checks.",

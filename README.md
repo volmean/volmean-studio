@@ -12,6 +12,7 @@ Static page of **Volmean**, served by GitHub Pages from `main`: https://volmean.
 - `404.html`: shown by GitHub Pages for addresses that don't exist.
 - `EULA.txt`: copy of the app's `EULA.txt`.
 - `downloads/`: copies of the app's After Effects panel and Blender add-on. Replace them when those change.
+- `assets/fonts/`: Plus Jakarta Sans and JetBrains Mono, the variable files Google Fonts serves (latin, and latin-ext for translated pages), with their licences. No `?v=`: a changed file gets a new name.
 - `assets/demo/`: passes of the anime clip (960×540 loops and their first frames), `assets/demo/live/` the live-action clip.
 
 ## New version

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- 'manifestUrl' or a checkout script on another host has to be added here first -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Volmean — VFX passes from any video or photo, on your own GPU</title>
   <meta name="description" content="Volmean turns a video clip or a still image into editable VFX passes — base color, shading, normals, depth, line art and more — locally on an NVIDIA GPU. No uploads, no credits. Ready for Blender, After Effects, Nuke and Fusion." />
@@ -43,10 +43,9 @@
     ]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.4.0" />
+  <!-- only the text font: with both, the first text comes later on a slow connection -->
+  <link rel="preload" href="./assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css?v=4.4.1" />
   <script src="./site-config.js?v=4.4.0" defer></script>
   <script src="./app.js?v=4.4.0" defer></script>
   <script src="./relight-demo.js?v=17" defer></script>
@@ -642,7 +641,7 @@
           <ul>
             <li><strong>Local processing.</strong> Your clips, passes, meshes and renders stay on your PC and are never uploaded to us.</li>
             <li><strong>No ad tracking.</strong> Neither this site nor the app uses advertising cookies or analytics trackers.</li>
-            <li><strong>This page.</strong> It is hosted on GitHub Pages and loads its fonts from Google Fonts, so GitHub and Google see your IP address when you open it.</li>
+            <li><strong>This page.</strong> It is hosted on GitHub Pages, so GitHub sees your IP address when you open it.</li>
             <li><strong>Launch list.</strong> If you leave your email to hear about the launch, it reaches us through the FormSubmit form service and is used only for that.</li>
             <li><strong>License check.</strong> The app keeps your key encrypted on your PC and checks it with our license server at start and once a day. The server stores only a one-way hash of the key and of each computer&rsquo;s ID, never your files or hardware details.</li>
             <li><strong>Payments.</strong> Handled by the store you buy from; we receive only what is needed to send your license key.</li>

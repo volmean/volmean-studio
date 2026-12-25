@@ -1,38 +1,30 @@
 /**
- * Volmean Studio Website Configuration
- * ---------------------------------------------------------------------------
- * Update this single file when your checkout links, pricing, installer URL,
- * or release version change.
- * Leave `buyUrl` or `downloadInstallerUrl` empty ("") before launch to show
- * visitors a clean early-access / launch notification modal.
+ * Volmean website: version, price and links. The page reads everything else from index.html.
+ *
+ * While `pricing.buyUrl` / `links.downloadInstallerUrl` are empty, the buttons open the "Get notified" window.
+ * Opening the sales or the download: see "Going live" in README.md.
  */
 window.VOLMEAN_SITE_CONFIG = {
-  version: "3.10.51",
-  released: "2026-12-24",
-  edition: "Commercial Edition",
+  version: "3.10.52",
+  released: "2026-12-25",
 
   // One-time purchase per numbered version: Studio 01 gets every update until Studio 02, then bug fixes.
   pricing: {
-    showPrice: true,
     product: "Volmean 01",
     amount: "$10",
     period: "one-time",
     badge: "Studio 01",
     note: "One payment. No subscription, nothing to cancel.",
-    // Checkout page of the store you sell through (https only). Empty = "Get notified" until sales open.
-    buyUrl: "",
+    buyUrl: "",  // the store's checkout page, https only
     seats: "1 Windows PC at a time, move it whenever you like",
     offlineGrace: "Works offline for up to 7 days between license checks",
     updates: "Every Studio 01 update until Studio 02 comes out, then bug-fix updates"
   },
 
   links: {
-    // Fallback checkout URL if plan-specific pricing.monthly/annual.buyUrl is blank
-    buyUrl: "",
-    // Example: "https://updates.volmeanstudio.com/Volmean_Studio_v3.10.33_Setup.exe"
-    downloadInstallerUrl: "",
-    // Optional: Public Cloudflare R2 / CDN URL of latest_commercial.json for live version/SHA-256 sync
-    // Example: "https://updates.volmeanstudio.com/latest_commercial.json"
+    downloadInstallerUrl: "",  // Setup.exe, https only
+    // Optional: https address of latest_commercial.json; the page then shows its version and SHA-256 by itself.
+    // Its host has to be added to connect-src in the Content-Security-Policy of index.html.
     manifestUrl: "",
     blenderPluginUrl: "./downloads/volmean_studio_addon.py",
     afterEffectsPluginUrl: "./downloads/Volmean_Studio_AE_Panel.jsx",
@@ -40,9 +32,7 @@ window.VOLMEAN_SITE_CONFIG = {
   },
 
   installer: {
-    filename: "Volmean_Studio_v3.10.51_Setup.exe",
-    sha256: "",
-    sizeLabel: "Windows 10 / 11 (64-bit) Installer",
-    note: "Resumable setup with NVIDIA GPU & disk pre-check"
+    filename: "Volmean_Studio_v3.10.52_Setup.exe",
+    sha256: ""  // installer_sha256 in latest_commercial.json
   }
 };

@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formsubmit.co https:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;" />
+  <!-- 'manifestUrl' or a checkout script on another host has to be added here first -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Volmean — VFX passes from any video or photo, on your own GPU</title>
   <meta name="description" content="Volmean turns a video clip or a still image into editable VFX passes — base color, shading, normals, depth, line art and more — locally on an NVIDIA GPU. No uploads, no credits. Ready for Blender, After Effects, Nuke and Fusion." />
   <link rel="canonical" href="https://volmean.github.io/volmean-studio/" />
@@ -16,6 +18,7 @@
   <meta property="og:image" content="https://volmean.github.io/volmean-studio/assets/og-card.png?v=6" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Volmean: VFX passes from any video or photo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Volmean — VFX passes from any video or photo" />
   <meta name="twitter:description" content="Editable VFX passes from a video clip or a still image, computed locally on your NVIDIA GPU." />
@@ -31,20 +34,22 @@
     "name": "Volmean",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-    "softwareVersion": "3.10.51",
+    "softwareVersion": "3.10.52",
     "url": "https://volmean.github.io/volmean-studio/",
     "image": "https://volmean.github.io/volmean-studio/assets/og-card.png?v=6",
     "description": "Local Windows NVIDIA CUDA application that extracts editable VFX passes from video and still images for Blender, After Effects, Nuke and Fusion.",
     "offers": [
-      { "@type": "Offer", "name": "Volmean 01 (one-time purchase)", "price": "10.00", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" }
+      { "@type": "Offer", "name": "Volmean 01 (one-time purchase)", "price": "10.00", "priceCurrency": "USD" }
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=4.3.28" />
-  <script src="./site-config.js?v=4.3.28"></script>
+  <link rel="stylesheet" href="./styles.css?v=4.4.0" />
+  <script src="./site-config.js?v=4.4.0" defer></script>
+  <script src="./app.js?v=4.4.0" defer></script>
+  <script src="./relight-demo.js?v=17" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +58,7 @@
       <a href="#top" class="brand" aria-label="Volmean, back to top">
         <img src="./assets/app-icon-56.png?v=3" alt="" width="28" height="28" />
         <span>Volmean</span>
-        <span id="headerVerBadge" class="ver mono">v3.10.51</span>
+        <span id="headerVerBadge" class="ver mono">v3.10.52</span>
       </a>
       <nav id="siteNav" class="site-nav" aria-label="Primary">
         <a href="#passes">Passes</a>
@@ -64,7 +69,7 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
-        <a id="navBuyBtn" href="#pricing" class="btn btn-primary btn-sm"><span class="buy-label" data-soon="Notify me">Buy</span></a>
+        <a id="navBuyBtn" href="#pricing" class="btn btn-primary btn-sm"><span class="buy-label" data-soon="Notify me" data-live="Buy">Notify me</span></a>
         <button id="navMenuBtn" class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -76,38 +81,38 @@
     <!-- Hero + live pass player -->
     <section id="top" class="hero">
       <div class="wrap">
-        <p class="eyebrow mono">VOLMEAN · <span id="heroVersionTag">v3.10.51</span> · WINDOWS · NVIDIA</p>
-        <h1>Every pass you need,<br /><span class="grad-text">straight from video or photo.</span></h1>
+        <p class="eyebrow mono">VOLMEAN · <span id="heroVersionTag">v3.10.52</span> · WINDOWS · NVIDIA</p>
+        <h1>Every pass you need,<br /><span class="hero-accent">straight from video or photo.</span></h1>
         <p class="lead">Skip the repetitive setup between a raw clip and your comp. Drop in a video or photo and get base color, shading, normals, depth, AO and line art as editable layers for Blender, After Effects, Nuke and Fusion — 100% on your own GPU.</p>
         <div class="cta-row">
-          <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span></a>
-          <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
+          <a id="heroBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch" data-live="Buy Studio 01">Get notified at launch</span></a>
+          <a id="heroDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only" hidden>Download for Windows</a>
         </div>
-        <p class="cta-note"><span class="pre-dl">Launching soon · Windows 10 / 11 with an NVIDIA GPU</span><span class="dl-only"><span class="soon-only">Sales open soon · </span>Free download · The app needs a license key to run</span></p>
+        <p class="cta-note"><span class="pre-dl">Launching soon · Windows 10 / 11 with an NVIDIA GPU</span><span class="dl-only" hidden><span class="soon-only">Sales open soon · </span>Free download · The app needs a license key to run</span></p>
 
         <figure class="player" aria-label="Real export from Volmean">
           <div class="clip-switch" role="group" aria-label="Choose a sample clip">
             <button type="button" class="clip-btn" aria-pressed="true" data-clip="anime">Anime <span>· on twos</span></button>
             <button type="button" class="clip-btn" aria-pressed="false" data-clip="live">Live action <span>· green screen</span></button>
           </div>
-          <div class="player-stage">
-            <video id="passPlayer" src="./assets/demo/keyed.mp4?v=14" poster="./assets/demo/keyed.webp?v=14" muted loop playsinline autoplay preload="auto"></video>
+          <div id="passPanel" class="player-stage" role="tabpanel" aria-labelledby="tab-keyed">
+            <video id="passPlayer" aria-label="Looping sample without sound" src="./assets/demo/keyed.mp4?v=14" poster="./assets/demo/keyed.webp?v=14" muted loop playsinline autoplay preload="auto"></video>
             <span id="playerLabel" class="player-label mono">KEYED FOOTAGE</span>
-            <button id="motionBtn" class="player-pause" type="button" aria-pressed="false">Pause videos</button>
+            <button id="motionBtn" class="player-pause" type="button">Pause videos</button>
           </div>
           <div class="player-tabs" role="tablist" aria-label="Choose a pass">
-            <button type="button" role="tab" class="ptab" aria-selected="true" data-pass="keyed">Footage</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="base-color">Base Color</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="shading">Shading</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="normal">Normal</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="depth">Depth</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="line-art">Line Art</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="curvature">Curvature</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="ao">AO</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="roughness" hidden>Roughness</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="position">Position</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="edge-matte">Edge Matte</button>
-            <button type="button" role="tab" class="ptab" aria-selected="false" data-pass="alpha">Alpha</button>
+            <button type="button" role="tab" id="tab-keyed" aria-controls="passPanel" class="ptab" aria-selected="true" data-pass="keyed">Footage</button>
+            <button type="button" role="tab" id="tab-base-color" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="base-color">Base Color</button>
+            <button type="button" role="tab" id="tab-shading" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="shading">Shading</button>
+            <button type="button" role="tab" id="tab-normal" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="normal">Normal</button>
+            <button type="button" role="tab" id="tab-depth" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="depth">Depth</button>
+            <button type="button" role="tab" id="tab-line-art" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="line-art">Line Art</button>
+            <button type="button" role="tab" id="tab-curvature" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="curvature">Curvature</button>
+            <button type="button" role="tab" id="tab-ao" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="ao">AO</button>
+            <button type="button" role="tab" id="tab-roughness" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="roughness" hidden>Roughness</button>
+            <button type="button" role="tab" id="tab-position" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="position">Position</button>
+            <button type="button" role="tab" id="tab-edge-matte" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="edge-matte">Edge Matte</button>
+            <button type="button" role="tab" id="tab-alpha" aria-controls="passPanel" class="ptab" aria-selected="false" data-pass="alpha">Alpha</button>
           </div>
           <figcaption class="player-cap" data-clip="anime">Unedited output of Volmean in Anime mode: a 3.0 s clip animated on twos (72 frames), with the cat cut out by the built-in subject cutout. All passes exported in about three minutes on a 16 GB RTX card. Click any video to play or pause.</figcaption>
           <figcaption class="player-cap" data-clip="live" hidden>Unedited output of Volmean in Real Footage mode: a 3.0 s green-screen clip (75 frames), cut out by the built-in subject cutout. All passes exported in about nine minutes on a 16 GB RTX card. Stock footage from Artlist. Click any video to play or pause.</figcaption>
@@ -132,16 +137,16 @@
           <p class="sec-lead">Each tile below is from the anime export above, looping. Nothing was painted over or retouched.</p>
         </div>
         <div class="pass-grid">
-          <article class="pass-card"><video data-src="./assets/demo/base-color.mp4?v=14" poster="./assets/demo/base-color.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>The paint color with shadows lifted. Ink lines and flat paint stay as drawn; colored light stays in.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/shading.mp4?v=14" poster="./assets/demo/shading.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/normal.mp4?v=14" poster="./assets/demo/normal.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/depth.mp4?v=14" poster="./assets/demo/depth.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/line-art.mp4?v=14" poster="./assets/demo/line-art.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/curvature.mp4?v=14" poster="./assets/demo/curvature.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylized shading.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/ao.mp4?v=14" poster="./assets/demo/ao.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, computed in 3D from depth, so walls behind a character get no dark halo.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/position.mp4?v=14" poster="./assets/demo/position.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/edge-matte.mp4?v=14" poster="./assets/demo/edge-matte.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge cleanup.</p></div></article>
-          <article class="pass-card"><video data-src="./assets/demo/alpha.mp4?v=14" poster="./assets/demo/alpha.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/base-color.mp4?v=14" poster="./assets/demo/base-color.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Base Color</h3><span class="tag mono">16-bit / EXR</span><p>The paint color with shadows lifted. Ink lines and flat paint stay as drawn; colored light stays in.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/shading.mp4?v=14" poster="./assets/demo/shading.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Shading</h3><span class="tag mono">HDR</span><p>Light and shadow on their own. Base Color × Shading rebuilds the frame.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/normal.mp4?v=14" poster="./assets/demo/normal.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Normal</h3><span class="tag mono">OpenGL / DirectX</span><p>Surface direction for every pixel, for relighting in your 3D or comp app.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/depth.mp4?v=14" poster="./assets/demo/depth.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Depth</h3><span class="tag mono">16-bit / EXR</span><p>Distance from camera, held steady over time so it doesn't pulse between frames.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/line-art.mp4?v=14" poster="./assets/demo/line-art.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Line Art</h3><span class="tag mono">Ink layer</span><p>The ink lines on a separate layer, with sensitivity and invert controls.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/curvature.mp4?v=14" poster="./assets/demo/curvature.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Curvature</h3><span class="tag mono">Ridges / creases</span><p>Raised edges and creases, for rim light, edge wear and stylized shading.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/ao.mp4?v=14" poster="./assets/demo/ao.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Ambient Occlusion</h3><span class="tag mono">From depth</span><p>Soft contact shadow in creases and corners, computed in 3D from depth, so walls behind a character get no dark halo.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/position.mp4?v=14" poster="./assets/demo/position.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Position</h3><span class="tag mono">XYZ</span><p>Camera-space coordinates for 3D masks, fog and depth falloff.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/edge-matte.mp4?v=14" poster="./assets/demo/edge-matte.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Edge Matte</h3><span class="tag mono">Rim matte</span><p>A thin outline matte for light wrap and edge cleanup.</p></div></article>
+          <article class="pass-card"><video aria-hidden="true" data-src="./assets/demo/alpha.mp4?v=14" poster="./assets/demo/alpha.webp?v=14" muted loop playsinline preload="none"></video><div class="pass-body"><h3>Alpha</h3><span class="tag mono">Matte</span><p>The cutout. Taken from your clip's alpha, or made by the built-in subject cutout.</p></div></article>
         </div>
         <p class="also"><span class="mono">ALSO EXPORTS</span> Specular · Metallic · Motion Vectors · Clean Plate · Glow · 2.5D mesh (.GLB / .OBJ)</p>
         <p class="also"><span class="mono">LIVE ACTION ONLY</span> Roughness and Metallic describe real materials, so Anime mode leaves them out by default (a drawing has none). You can still switch them on; see Roughness on the live-action clip above.</p>
@@ -161,7 +166,7 @@
             <div class="rl-brand">
               <img src="./assets/app-icon-56.png?v=3" alt="" width="18" height="18" />
               <span>Volmean</span>
-              <span class="rl-ver mono">v3.10.51</span>
+              <span class="rl-ver mono">v3.10.52</span>
             </div>
             <span class="rl-view-tag mono">3D Light</span>
             <div class="rl-status mono">
@@ -209,7 +214,7 @@
               </div>
               <div class="rl-fake-export">Export Passes</div>
             </aside>
-            <div class="rl-stage" tabindex="0" role="slider" aria-label="Light position. Drag, or use the arrow keys" aria-valuetext="Light position">
+            <div class="rl-stage" tabindex="0" role="slider" aria-label="Light position. Drag, or use the arrow keys" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-valuetext="30% from the left, 26% from the top">
               <canvas aria-hidden="true"></canvas>
               <span class="rl-dot" aria-hidden="true"></span>
               <span class="rl-hint mono" aria-hidden="true">DRAG TO MOVE KEY LIGHT</span>
@@ -242,7 +247,7 @@
                   <span id="rlRimDot" class="rl-light-dot"></span>
                   <span class="rl-light-name">Rim</span>
                   <label class="rl-switch" title="Toggle rim light">
-                    <input id="rlRimOn" type="checkbox" checked />
+                    <input id="rlRimOn" type="checkbox" aria-label="Rim light" checked />
                     <span></span>
                   </label>
                 </div>
@@ -254,7 +259,7 @@
                   <button id="rlResetBtn" type="button" class="rl-mini-link">Reset</button>
                 </div>
                 <label class="rl-slider">
-                  <div class="rl-slider-head"><span>Intensity</span><strong id="rlIntVal">1.45</strong></div>
+                  <span class="rl-slider-head"><span>Intensity</span><strong id="rlIntVal">1.45</strong></span>
                   <input id="rlInt" type="range" min="0" max="3" step="0.05" value="1.45" />
                 </label>
                 <label class="rl-color-row">
@@ -262,11 +267,11 @@
                   <input id="rlColor" type="color" value="#fff2e0" />
                 </label>
                 <label class="rl-slider">
-                  <div class="rl-slider-head"><span>Light Depth (Z)</span><strong id="rlDepthZVal">0.45</strong></div>
+                  <span class="rl-slider-head"><span>Light Depth (Z)</span><strong id="rlDepthZVal">0.45</strong></span>
                   <input id="rlDepthZ" type="range" min="0.15" max="1.40" step="0.05" value="0.45" />
                 </label>
                 <label class="rl-slider">
-                  <div class="rl-slider-head"><span>Ambient</span><strong id="rlAmbVal">0.28</strong></div>
+                  <span class="rl-slider-head"><span>Ambient</span><strong id="rlAmbVal">0.28</strong></span>
                   <input id="rlAmb" type="range" min="0" max="0.60" step="0.02" value="0.28" />
                 </label>
               </div>
@@ -412,7 +417,7 @@
           <div class="spec"><span class="spec-k mono">OFFLINE</span><strong>Up to 7 days</strong><span>License check at start and once a day</span></div>
         </div>
         <div class="tier-grid">
-          <div class="tier"><div class="tier-head"><h3>Low VRAM</h3><span class="tag mono">4–8 GB</span></div><p>Turns on automatically below 10 GB. Models load one at a time; 6–8 GB runs the full pipeline, 4–6 GB uses a lighter preset.</p></div>
+          <div class="tier"><div class="tier-head"><h3>Low VRAM</h3><span class="tag mono">4–8 GB</span></div><p>Turns on automatically below 10 GB. Models load one at a time and some work at a lower resolution. 6 GB or more is recommended.</p></div>
           <div class="tier"><div class="tier-head"><h3>Studio</h3><span class="tag mono">10–12 GB</span></div><p>Higher internal resolution, with models kept in memory between previews and exports.</p></div>
           <div class="tier"><div class="tier-head"><h3>Max</h3><span class="tag mono">12–16 GB+</span></div><p>Extra-quality materials and lighting passes alongside full-resolution depth and matting.</p></div>
         </div>
@@ -447,7 +452,7 @@
         </div>
         <div class="price-grid">
           <div class="card price-card">
-            <div id="priceRow" class="price-row">
+            <div class="price-row">
               <span id="priceAmount" class="price">$10</span>
               <span id="pricePeriod" class="period">one-time</span>
               <span id="priceBadge" class="save">Studio 01</span>
@@ -460,19 +465,19 @@
               <li>Studio 01 keeps working for good, and everything you export stays yours</li>
             </ul>
             <p class="soon-only launch-note"><span class="tag mono">Opening soon</span> Checkout isn't live yet. Get notified and we'll email you the day it opens.</p>
-            <a id="buyLicenseBtn" href="#pricing" class="btn btn-primary btn-lg btn-block"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span></a>
+            <a id="buyLicenseBtn" href="#pricing" class="btn btn-primary btn-lg btn-block"><span class="buy-label" data-soon="Get notified at launch" data-live="Buy Studio 01">Get notified at launch</span></a>
             <p class="pre-buy">Please review the <a href="#limits">known limitations</a> before buying.</p>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.51</span></div>
+            <div class="card-head"><h3>Windows installer</h3><span id="installerVersion" class="tag mono">v3.10.52</span></div>
             <p class="muted pre-dl">Available at launch. We'll email you when you can download it.</p>
-            <p class="muted dl-only"><span id="installerFilename" class="mono">Volmean_Studio_v3.10.51_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-24</span></p>
+            <p class="muted dl-only" hidden><span id="installerFilename" class="mono">Volmean_Studio_v3.10.52_Setup.exe</span> · <span id="installerDate" class="mono">2026-12-25</span></p>
             <ul class="checks">
               <li>Checks Windows, GPU and free space before installing</li>
               <li>Downloads all AI models inside the installer with automatic resume</li>
               <li>Clean uninstall, optionally keeping the model cache</li>
             </ul>
-            <a id="downloadInstallerBtn" href="#pricing" class="btn btn-ghost btn-lg btn-block"><span class="buy-label" data-soon="Notify me when it's out">Download Setup.exe</span></a>
+            <a id="downloadInstallerBtn" href="#pricing" class="btn btn-ghost btn-lg btn-block"><span class="buy-label" data-soon="Notify me when it's out" data-live="Download Setup.exe">Notify me when it's out</span></a>
             <div id="shaBox" class="sha" hidden><span class="mono"><span class="muted">SHA-256</span> <span id="installerSha"></span></span><button id="copyShaBtn" class="copy-btn" type="button">Copy</button></div>
           </div>
         </div>
@@ -491,17 +496,17 @@
           <details><summary>Can I use what I export in client work?</summary><p>Yes. Passes, meshes and renders you make are yours for personal and commercial work, permanently (EULA section 6.7), subject to the rights of your source footage and the included third-party AI model terms.</p></details>
           <details><summary>What do I get for one payment, and what about Volmean 02?</summary><p>You pay once for Volmean 01 and keep it for good. Every Volmean 01 update with new features is included until Volmean 02 comes out; after that, Volmean 01 still gets bug-fix updates. Volmean 02 is a separate purchase, and you can keep using Volmean 01 without it.</p></details>
           <details><summary>Can it make passes from a single photo?</summary><p>Yes. Load a PNG, JPG, TIFF or WebP image and export the same passes as for a video frame. Only Motion Vectors need a moving clip.</p></details>
-          <details><summary>Can I download before buying?</summary><p><span class="pre-dl">Yes, once it launches. </span><span class="dl-only">Yes. </span>The installer is free to download and checks your Windows version, GPU and free space first. The app needs a license key to run.</p></details>
+          <details><summary>Can I download before buying?</summary><p><span class="pre-dl">Yes, once it launches. </span><span class="dl-only" hidden>Yes. </span>The installer is free to download and checks your Windows version, GPU and free space first. The app needs a license key to run.</p></details>
           <details><summary>Is my footage uploaded anywhere?</summary><p>No. Clips, passes, meshes and renders stay on your PC. The app goes online only to check your license key and to download its AI models and updates.</p></details>
           <details><summary>What if my connection drops during install?</summary><p>The installer and the built-in updater both resume from where they stopped.</p></details>
-          <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically. 6–8 GB runs every pass; 4–6 GB uses reduced resolution. For real footage, cards with 8 GB or more make the normals with NormalCrafter, smaller ones with Lotus-D.</p></details>
+          <details><summary>Will a 4–8 GB GPU really work?</summary><p>Yes. Below 10 GB, Low VRAM mode turns on automatically: models load one at a time and some work at a lower resolution. 6 GB or more is recommended. For real footage, cards with 8 GB or more make the normals with NormalCrafter, smaller ones with Lotus-D.</p></details>
         </div>
         <div class="legal">
-          <span class="muted"><span class="pre-dl">License, privacy and refunds</span><span class="dl-only">License, privacy, refunds and release notes</span></span>
+          <span class="muted"><span class="pre-dl">License, privacy and refunds</span><span class="dl-only" hidden>License, privacy, refunds and release notes</span></span>
           <div class="legal-actions">
             <button id="openEulaBtn" class="btn btn-ghost btn-sm" type="button">EULA</button>
             <button class="btn btn-ghost btn-sm" type="button" data-open-info="privacy">Privacy &amp; refunds</button>
-            <button class="btn btn-ghost btn-sm dl-only" type="button" data-open-info="changelog">Changelog</button>
+            <button class="btn btn-ghost btn-sm dl-only" type="button" data-open-info="changelog" hidden>Changelog</button>
           </div>
         </div>
       </div>
@@ -515,8 +520,8 @@
           <h2 id="startTitle">Try it on your own footage.</h2>
           <p class="sec-lead">Windows 10 / 11 · NVIDIA GPU with 4 GB+ VRAM · one-time purchase.</p>
           <div class="cta-row">
-            <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch">Buy Studio 01</span></a>
-            <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only">Download for Windows</a>
+            <a id="ctaBuyBtn" href="#pricing" class="btn btn-primary btn-lg"><span class="buy-label" data-soon="Get notified at launch" data-live="Buy Studio 01">Get notified at launch</span></a>
+            <a id="ctaDownloadBtn" href="#pricing" class="btn btn-ghost btn-lg dl-only" hidden>Download for Windows</a>
           </div>
           <p class="cta-trust mono">One-time license · No subscription · 100% local on your GPU</p>
         </div>
@@ -524,11 +529,11 @@
     </section>
   </main>
 
-  <footer id="siteFooter" class="site-footer">
+  <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-id">
-          <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="20" height="20" /> <strong>Volmean</strong> <span id="footerVersion" class="mono ver">v3.10.51</span></span>
+          <span class="footer-brand"><img src="./assets/app-icon-56.png?v=3" alt="" width="20" height="20" /> <strong>Volmean</strong> <span id="footerVersion" class="mono ver">v3.10.52</span></span>
           <p class="footer-tag">Local VFX pass extraction &amp; 3D relighting for Windows + NVIDIA GPUs.</p>
         </div>
         <nav class="footer-cols" aria-label="Footer">
@@ -541,7 +546,7 @@
           </div>
           <div class="footer-col">
             <span class="mono footer-col-h">Legal &amp; Support</span>
-            <button class="dl-only" type="button" data-open-info="changelog">Changelog</button>
+            <button class="dl-only" type="button" data-open-info="changelog" hidden>Changelog</button>
             <button type="button" data-open-info="privacy">Privacy</button>
             <button type="button" data-open-info="refund">Refunds</button>
             <button id="footerEulaBtn" type="button">EULA</button>
@@ -568,14 +573,16 @@
   <!-- Changelog / privacy / refunds -->
   <dialog id="infoModal" class="modal" aria-labelledby="infoTitle">
     <div class="modal-card">
-      <div class="modal-head"><h3 id="infoTitle"><span class="dl-only">Release notes &amp; policies</span><span class="pre-dl">Policies</span></h3><button id="closeInfoBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
-      <div class="modal-tabs" role="tablist">
-        <button class="mtab dl-only" type="button" role="tab" aria-selected="true" data-info-tab="changelog">Changelog</button>
-        <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="privacy">Privacy</button>
-        <button class="mtab" type="button" role="tab" aria-selected="false" data-info-tab="refund">Refunds</button>
+      <div class="modal-head"><h3 id="infoTitle"><span class="dl-only" hidden>Release notes &amp; policies</span><span class="pre-dl">Policies</span></h3><button id="closeInfoBtn" class="modal-close" type="button" aria-label="Close">&times;</button></div>
+      <div class="modal-tabs" role="tablist" aria-label="Policies">
+        <button class="mtab dl-only" type="button" role="tab" aria-selected="true" id="info-changelog" aria-controls="infoPanelChangelog" data-info-tab="changelog" hidden>Changelog</button>
+        <button class="mtab" type="button" role="tab" aria-selected="false" id="info-privacy" aria-controls="infoPanelPrivacy" data-info-tab="privacy">Privacy</button>
+        <button class="mtab" type="button" role="tab" aria-selected="false" id="info-refund" aria-controls="infoPanelRefund" data-info-tab="refund">Refunds</button>
       </div>
       <div class="modal-body">
-        <div id="infoPanelChangelog" class="info-panel">
+        <div id="infoPanelChangelog" class="info-panel" role="tabpanel" aria-labelledby="info-changelog">
+          <h4 class="mono">v3.10.52</h4>
+          <ul><li>Faster: lighting a frame of the relit video takes about half the time, with depth of field about a third, and the depth sliders react at once on large frames.</li><li>3D Light: an .exr or .hdr environment keeps its real brightness, Invert Depth no longer turns the scene inside out, and a queued clip always uses its own environment picture.</li><li>Clips: NTSC rates such as 23.976 are exact, phone and screen recordings with an uneven frame rate keep their length, and slow slideshows open.</li><li>Batch queue: waiting clips stay open, however many you load after them.</li><li>The app is in your language everywhere, error messages too, and works better with the keyboard.</li><li>After Effects: the panel no longer lowers a project's bit depth. Blender: the add-on sets the clip's length and frame rate, opens 4K clips many times faster and reads sequences that start at any number.</li></ul>
           <h4 class="mono">v3.10.51</h4>
           <ul><li>3D Light: each light can have a depth limit, so it reaches only what lies between a back and a front limit, for example a person but not the wall behind.</li><li>Export can also save the Light Layer: only the light your 3D lights add, on black, to put over your footage with Add or Screen.</li><li>Real Footage: with every pass and Auto Subject Cutout on, an export on a 16 GB graphics card takes about 11% less time, with the same pictures.</li></ul>
           <h4 class="mono">v3.10.50</h4>
@@ -631,17 +638,18 @@
           <h4 class="mono">v3.10.21 – v3.10.24</h4>
           <ul><li>Commercial EULA, resumable installer with GPU and disk checks, commercial-cleared models, Low-VRAM stability fixes.</li></ul>
         </div>
-        <div id="infoPanelPrivacy" class="info-panel" hidden>
+        <div id="infoPanelPrivacy" class="info-panel" role="tabpanel" aria-labelledby="info-privacy" hidden>
           <ul>
             <li><strong>Local processing.</strong> Your clips, passes, meshes and renders stay on your PC and are never uploaded to us.</li>
             <li><strong>No ad tracking.</strong> Neither this site nor the app uses advertising cookies or analytics trackers.</li>
+            <li><strong>This page.</strong> It is hosted on GitHub Pages and loads its fonts from Google Fonts, so GitHub and Google see your IP address when you open it.</li>
             <li><strong>Launch list.</strong> If you leave your email to hear about the launch, it reaches us through the FormSubmit form service and is used only for that.</li>
             <li><strong>License check.</strong> The app keeps your key encrypted on your PC and checks it with our license server at start and once a day. The server stores only a one-way hash of the key and of each computer&rsquo;s ID, never your files or hardware details.</li>
             <li><strong>Payments.</strong> Handled by the store you buy from; we receive only what is needed to send your license key.</li>
             <li><strong>Contact.</strong> <a href="mailto:volmean@gmail.com">volmean@gmail.com</a></li>
           </ul>
         </div>
-        <div id="infoPanelRefund" class="info-panel" hidden>
+        <div id="infoPanelRefund" class="info-panel" role="tabpanel" aria-labelledby="info-refund" hidden>
           <ul>
             <li><strong>One-time purchase.</strong> Volmean 01 is a single one-time payment. There is no subscription and nothing to cancel.</li>
             <li><strong>Your exports stay yours.</strong> Everything you make with the app is yours (EULA section 6.7).</li>
@@ -667,8 +675,8 @@
           </div>
           <input class="notify-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <p id="notifyError" class="notify-error" hidden></p>
-          <p id="notifyStatus" class="notify-status" role="status"></p>
         </form>
+        <p id="notifyStatus" class="notify-status" role="status"></p>
         <p class="notify-alt">We only use it to tell you when it opens. Or <a id="noticeMailBtn" href="mailto:volmean@gmail.com?subject=Volmean%20Studio%20launch">email us directly</a>.</p>
         <div class="modal-actions">
           <button id="noticeDismissBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
@@ -677,7 +685,5 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=4.3.27"></script>
-  <script src="./relight-demo.js?v=16" defer></script>
 </body>
 </html>

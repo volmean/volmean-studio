@@ -1,9 +1,8 @@
-/* Volmean Studio site, v4 (single page) */
+/* Volmean website */
 :root {
   --bg: #141413;
   --bg-2: #1a1a18;
   --card: #1e1e1c;
-  --card-2: #252522;
   --line: rgba(255, 255, 255, 0.08);
   --line-2: rgba(255, 255, 255, 0.16);
   --tx-1: #f2f2f1;
@@ -13,7 +12,6 @@
   --acc-2: #c8c8c5;
   --acc-soft: rgba(245, 245, 244, 0.12);
   --on-acc: #1c1b19;
-  --grad: linear-gradient(#f5f5f4, #f5f5f4);
   --font: "Plus Jakarta Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --r: 14px;
@@ -33,9 +31,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.modal-open { overflow: hidden; }
-body { position: relative; }
-
-/* Background logos: blurred, faint, different sizes, spread down the page */
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -61,7 +56,7 @@ p { margin: 0; }
 .btn-sm { padding: 8px 16px; font-size: 0.875rem; }
 .btn-lg { padding: 13px 24px; font-size: 1rem; }
 .btn-block { width: 100%; }
-.btn-primary { background: var(--grad); color: var(--on-acc); box-shadow: 0 8px 24px -10px rgba(245, 245, 244, 0.35); }
+.btn-primary { background: var(--acc); color: var(--on-acc); box-shadow: 0 8px 24px -10px rgba(245, 245, 244, 0.35); }
 @media (hover: hover) { .btn-primary:hover { filter: brightness(1.06); box-shadow: 0 12px 30px -10px rgba(245, 245, 244, 0.5); } }
 .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--line-2); color: var(--tx-1); }
 @media (hover: hover) { .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); } }
@@ -92,7 +87,7 @@ p { margin: 0; }
 .hero .wrap { position: relative; }
 .eyebrow { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--tx-3); margin-bottom: 12px; }
 .hero h1 { font-size: clamp(2.25rem, 5.2vw, 3.875rem); font-weight: 800; letter-spacing: -0.035em; max-width: 900px; }
-.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-accent { color: var(--acc); }
 .lead { font-size: clamp(1rem, 1.6vw, 1.125rem); color: var(--tx-2); max-width: 720px; margin-top: 14px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .cta-note { margin-top: 10px; font-size: 0.8125rem; color: var(--tx-3); }
@@ -163,10 +158,9 @@ p { margin: 0; }
 
 /* Sections */
 .section { padding: 88px 0; border-top: 1px solid var(--line); }
-.section-tight { padding: 56px 0; }
 .sec-head { max-width: 720px; margin-bottom: 40px; }
 .kicker { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--acc); margin-bottom: 12px; }
-.sec-head h2, .note-head h2 { font-size: clamp(1.75rem, 3.6vw, 2.625rem); font-weight: 800; }
+.sec-head h2 { font-size: clamp(1.75rem, 3.6vw, 2.625rem); font-weight: 800; }
 .sec-lead { color: var(--tx-2); margin-top: 14px; font-size: 1.0625rem; }
 
 /* Pass gallery */
@@ -215,11 +209,9 @@ p { margin: 0; }
 .card-head h3 { font-size: 1.1875rem; }
 .card .btn { align-self: flex-start; }
 .card .btn-block { align-self: stretch; }
-.howto summary, .models summary { cursor: pointer; color: var(--tx-2); font-size: 0.875rem; font-weight: 600; }
+.howto summary, .models summary { padding: 2px 0; cursor: pointer; color: var(--tx-2); font-size: 0.875rem; font-weight: 600; }
 @media (hover: hover) { .howto summary:hover, .models summary:hover { color: var(--tx-1); } }
 .howto ol { margin: 10px 0 0; padding-left: 20px; color: var(--tx-2); font-size: 0.875rem; display: grid; gap: 6px; }
-.path-box { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
-.path-box code { font-size: 0.6875rem; overflow-x: auto; white-space: nowrap; flex: 1; padding: 6px 8px; }
 .copy-btn { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-2); border-radius: 7px; padding: 5px 10px; font-size: 0.75rem; cursor: pointer; }
 @media (hover: hover) { .copy-btn:hover { background: rgba(255, 255, 255, 0.1); } }
 .formats { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -334,8 +326,7 @@ p { margin: 0; }
 .notify-status:empty { display: none; }
 .notify-alt { font-size: 0.8125rem; margin: 14px 0 0; }
 
-/* Responsive */
-/* 3D Light demo (framed 1:1 like the Volmean Studio app window) */
+/* 3D Light demo, framed like the app's window */
 .rl-window {
   display: block;
   max-width: 1120px;
@@ -572,7 +563,7 @@ p { margin: 0; }
   background-size: 22px 22px;
   background-position: 0 0, 0 11px, 11px -11px, -11px 0;
   overflow: hidden;
-  touch-action: none;
+  touch-action: pan-y;  /* a sideways or tapping finger moves the light, up and down still scrolls the page */
   cursor: crosshair;
   user-select: none;
   -webkit-user-select: none;
@@ -730,13 +721,14 @@ p { margin: 0; }
 .rl-mini-link {
   background: none;
   border: 0;
-  padding: 2px 4px;
+  padding: 4px;
+  min-height: 24px;
   font-size: 0.72rem;
   color: var(--tx-3);
   cursor: pointer;
 }
 @media (hover: hover) { .rl-mini-link:hover { color: var(--tx-1); } }
-.rl-slider { display: flex; flex-direction: column; gap: 4px; }
+.rl-slider { display: flex; flex-direction: column; gap: 1px; }
 .rl-slider-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--tx-2); }
 .rl-slider-head strong {
   color: var(--tx-1);
@@ -753,7 +745,7 @@ p { margin: 0; }
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 18px;
+  height: 24px;
   background: transparent;
   cursor: pointer;
   --p: 50%;
@@ -803,8 +795,8 @@ p { margin: 0; }
   color: var(--tx-2);
 }
 .rl-color-row input[type="color"] {
-  width: 28px;
-  height: 20px;
+  width: 32px;
+  height: 24px;
   padding: 0;
   border: 1px solid var(--line-2);
   border-radius: 5px;
@@ -823,13 +815,14 @@ p { margin: 0; }
   .rl-status { display: none; }
 }
 
+/* Narrow windows */
 @media (max-width: 980px) {
   .plugin-grid, .steps, .tier-grid { grid-template-columns: 1fr; }
   .spec-grid, .facts { grid-template-columns: repeat(2, 1fr); }
   .limits-box { grid-template-columns: 1fr; gap: 22px; padding: 26px; }
   .price-grid { grid-template-columns: 1fr; }
 }
-/* The six nav links stop fitting beside the brand and Subscribe below about 1000px: fold them into the menu */
+/* The six nav links stop fitting beside the brand and the button below about 1000px: fold them into the menu */
 @media (max-width: 1000px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
@@ -865,9 +858,13 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .pass-card { transition: none; }
+  *, *::before, *::after { transition: none !important; }
 }
 /* On the narrowest phones the wordmark may wrap so the header buttons keep their size */
 @media (max-width: 360px) {
   .brand { white-space: normal; }
 }
+
+/* 404.html */
+.not-found { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; }
+.not-found p { color: var(--tx-2); }

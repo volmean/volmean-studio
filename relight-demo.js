@@ -1,9 +1,8 @@
-/* Volmean Studio site: "3D Light" demo. Relights one crisp frame of the cat clip (Base Color + Normal + AO + Depth +
+/* Volmean website: "3D Light" demo. Relights one crisp frame of the cat clip (Base Color + Normal + AO + Depth +
    Alpha packed into a single 3x2 WebP atlas) live in the browser with WebGL. */
 (function () {
   "use strict";
   var root = document.getElementById("relightDemo");
-  if (!root) return;
   var canvas = root.querySelector("canvas");
   var stage = root.querySelector(".rl-stage");
   var dot = root.querySelector(".rl-dot");
@@ -21,8 +20,10 @@
   var ambVal = root.querySelector("#rlAmbVal");
   var resetBtn = root.querySelector("#rlResetBtn");
   var fallback = root.querySelector(".rl-fallback");
-  var gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
-  if (!gl) { fallback.hidden = false; canvas.hidden = true; dot.hidden = true; return; }
+  var gl = null;       // made when the demo comes near the screen
+  var uniforms = {};
+  var ready = false;
+  var queued = false;
 
   // the same key / rim colours as the app's lighting presets
   var PRESETS = {
@@ -45,7 +46,6 @@
   };
 
   function setRangeFill(el) {
-    if (!el) return;
     var min = parseFloat(el.min) || 0;
     var max = parseFloat(el.max) || 1;
     var val = parseFloat(el.value) || 0;
@@ -55,17 +55,20 @@
 
   function syncControls() {
     var p = PRESETS[state.preset];
-    if (intInput) { intInput.value = state.keyI.toFixed(2); setRangeFill(intInput); }
-    if (intVal) intVal.textContent = state.keyI.toFixed(2);
-    if (colorInput) colorInput.value = state.keyCol;
-    if (depthZInput) { depthZInput.value = state.keyZ.toFixed(2); setRangeFill(depthZInput); }
-    if (depthZVal) depthZVal.textContent = state.keyZ.toFixed(2);
-    if (ambInput) { ambInput.value = state.amb.toFixed(2); setRangeFill(ambInput); }
-    if (ambVal) ambVal.textContent = state.amb.toFixed(2);
-    if (rimOnInput) rimOnInput.checked = state.rimOn;
-    if (rimRow) rimRow.classList.toggle("is-off", !state.rimOn);
-    if (keyDot) keyDot.style.color = state.keyCol;
-    if (rimDot) rimDot.style.color = p.rim;
+    intInput.value = state.keyI.toFixed(2);
+    setRangeFill(intInput);
+    intVal.textContent = state.keyI.toFixed(2);
+    colorInput.value = state.keyCol;
+    depthZInput.value = state.keyZ.toFixed(2);
+    setRangeFill(depthZInput);
+    depthZVal.textContent = state.keyZ.toFixed(2);
+    ambInput.value = state.amb.toFixed(2);
+    setRangeFill(ambInput);
+    ambVal.textContent = state.amb.toFixed(2);
+    rimOnInput.checked = state.rimOn;
+    rimRow.classList.toggle("is-off", !state.rimOn);
+    keyDot.style.color = state.keyCol;
+    rimDot.style.color = p.rim;
   }
 
   var VS = "attribute vec2 p; varying vec2 uv; void main(){ uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
@@ -111,44 +114,44 @@
     gl.compileShader(s);
     return s;
   }
-  var prog = gl.createProgram();
-  gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
-  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { fallback.hidden = false; canvas.hidden = true; dot.hidden = true; return; }
-  gl.useProgram(prog);
-  var buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  var loc = gl.getAttribLocation(prog, "p");
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  function U(name) { return gl.getUniformLocation(prog, name); }
+  function noWebgl() { fallback.hidden = false; canvas.hidden = true; dot.hidden = true; }
 
-  var tex = gl.createTexture();
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.uniform1i(U("uAtlas"), 0);
+  function setup() {
+    gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+    if (!gl) { noWebgl(); return; }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { noWebgl(); return; }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ["uAtlas", "uKeyPos", "uKeyCol", "uRimPos", "uRimCol", "uAmb", "uCel"].forEach(function (name) { uniforms[name] = gl.getUniformLocation(prog, name); });
 
-  var ready = false;
-  var queued = false;
-
-  var atlas = new Image();
-  atlas.onload = function () {
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, atlas);
-    ready = true;
-    root.classList.add("is-ready");
-    draw();
-  };
-  atlas.src = "./assets/demo/relight-cat.webp?v=5";
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(uniforms.uAtlas, 0);
+
+    var atlas = new Image();
+    atlas.onload = function () {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, atlas);
+      ready = true;
+      root.classList.add("is-ready");
+      draw();
+    };
+    atlas.src = "./assets/demo/relight-cat.webp?v=5";
+  }
+  // The browser takes the graphics context away now and then (many tabs, a sleeping phone) and gives it back empty
+  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); ready = false; });
+  canvas.addEventListener("webglcontextrestored", setup);
 
   function rgb(hex) {
     var n = parseInt(hex.slice(1), 16);
@@ -156,8 +159,19 @@
   }
   function scaled(hex, k) { return rgb(hex).map(function (c) { return c * k; }); }
 
+  function showPosition() {
+    var x = Math.round(state.x * 100), y = Math.round(state.y * 100);
+    dot.style.left = state.x * 100 + "%";
+    dot.style.top = state.y * 100 + "%";
+    dot.style.setProperty("--dot", state.keyCol);
+    coords.textContent = "X " + x + "% · Y " + y + "%";
+    stage.setAttribute("aria-valuenow", x);
+    stage.setAttribute("aria-valuetext", x + "% from the left, " + y + "% from the top");
+  }
+
   function draw() {
     queued = false;
+    showPosition();
     if (!ready) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
@@ -166,20 +180,15 @@
     gl.viewport(0, 0, w, h);
     var p = PRESETS[state.preset];
     var kx = state.x - 0.5, ky = 0.5 - state.y;
-    gl.uniform3f(U("uKeyPos"), kx * 2.2, ky * 2.2, state.keyZ);
-    gl.uniform3fv(U("uKeyCol"), scaled(state.keyCol, state.keyI * 1.3));
-    gl.uniform3f(U("uRimPos"), -Math.tanh(kx * 3.5) * 1.5, 0.6, -0.2);
-    gl.uniform3fv(U("uRimCol"), scaled(p.rim, state.rimOn ? p.rimI : 0));
-    gl.uniform1f(U("uAmb"), state.amb * 0.5);
-    gl.uniform1f(U("uCel"), state.cel ? 1 : 0);
+    gl.uniform3f(uniforms.uKeyPos, kx * 2.2, ky * 2.2, state.keyZ);
+    gl.uniform3fv(uniforms.uKeyCol, scaled(state.keyCol, state.keyI * 1.3));
+    gl.uniform3f(uniforms.uRimPos, -Math.tanh(kx * 3.5) * 1.5, 0.6, -0.2);
+    gl.uniform3fv(uniforms.uRimCol, scaled(p.rim, state.rimOn ? p.rimI : 0));
+    gl.uniform1f(uniforms.uAmb, state.amb * 0.5);
+    gl.uniform1f(uniforms.uCel, state.cel ? 1 : 0);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    dot.style.left = (state.x * 100) + "%";
-    dot.style.top = (state.y * 100) + "%";
-    dot.style.setProperty("--dot", state.keyCol);
-    if (coords) coords.textContent = "X " + Math.round(state.x * 100) + "% · Y " + Math.round(state.y * 100) + "%";
-    stage.setAttribute("aria-valuetext", "Light " + Math.round(state.x * 100) + "% from the left, " + Math.round(state.y * 100) + "% from the top");
   }
   function redraw() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
 
@@ -239,34 +248,41 @@
       redraw();
     });
   });
-  if (intInput) intInput.addEventListener("input", function () {
+  intInput.addEventListener("input", function () {
     state.keyI = parseFloat(intInput.value);
     syncControls();
     redraw();
   });
-  if (colorInput) colorInput.addEventListener("input", function () {
+  colorInput.addEventListener("input", function () {
     state.keyCol = colorInput.value;
     syncControls();
     redraw();
   });
-  if (depthZInput) depthZInput.addEventListener("input", function () {
+  depthZInput.addEventListener("input", function () {
     state.keyZ = parseFloat(depthZInput.value);
     syncControls();
     redraw();
   });
-  if (ambInput) ambInput.addEventListener("input", function () {
+  ambInput.addEventListener("input", function () {
     state.amb = parseFloat(ambInput.value);
     syncControls();
     redraw();
   });
-  if (rimOnInput) rimOnInput.addEventListener("change", function () {
+  rimOnInput.addEventListener("change", function () {
     state.rimOn = rimOnInput.checked;
     syncControls();
     redraw();
   });
-  if (resetBtn) resetBtn.addEventListener("click", function () {
+  resetBtn.addEventListener("click", function () {
     applyPreset(state.preset);
   });
   syncControls();
+  showPosition();
   window.addEventListener("resize", redraw);
+  var near = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (en) { return en.isIntersecting; })) return;
+    near.disconnect();
+    setup();
+  }, { rootMargin: "600px 0px" });
+  near.observe(root);
 })();

@@ -1,24 +1,31 @@
-# Volmean Studio — Product & Download Website
+# Volmean website
 
-Static, zero-server commercial landing & download website for **Volmean Studio (`v3.10.26`)**.
+Static page of **Volmean**, served by GitHub Pages from `main`: https://volmean.github.io/volmean-studio/. No build step and no server.
 
-## Structure
+## Files
 
-- `index.html` — Single page: hero with a pass player (real app export, switch between passes), looping pass gallery, honest-limits note, workflow & plugins, requirements, pricing & installer, FAQ, EULA and Changelog / Privacy / Refund modals.
-- `assets/demo/` — The anime demo clip and its passes (960×540 MP4 loops + WebP posters) from a real Volmean Studio export; `assets/demo/live/` holds the live-action (Real Footage) sample.
-- `styles.css` — Midnight Rose styling (vanilla CSS, responsive 360px–1440px+).
-- `app.js` — Config hydration from `site-config.js` (version, prices, checkout / installer links, launch-notice fallback), optional `manifestUrl` sync, pass player, lazy gallery videos (respects reduced motion; click to play), modals, copy buttons, mobile nav.
-- `site-config.js` — **Single configuration file** for version, price, Gumroad/Polar link, `Setup.exe` download URL, SHA-256 checksum, and optional `latest_commercial.json` feed.
-- `EULA.txt` — Commercial End-User License Agreement synced from the main studio repository.
-- `assets/` & `favicon.ico` — Official Midnight Rose desktop app icon assets and `1200×630` Open Graph / Twitter social sharing card (`assets/og-card.png`).
-- `robots.txt` & `sitemap.xml` — Search engine crawl and canonical indexing metadata.
+- `index.html`: the whole page, as it looks before launch: pass player, pass gallery, 3D Light demo, workflow and plugins, requirements, known limitations, pricing, FAQ, and the EULA, policies and "Get notified" windows.
+- `site-config.js`: version, price, checkout and installer links.
+- `app.js`: puts those into the page, runs the player, the gallery videos, the windows and the launch list form (FormSubmit).
+- `relight-demo.js`: the 3D Light demo (WebGL), loaded when it comes near the screen.
+- `styles.css`: all styles.
+- `404.html`: shown by GitHub Pages for addresses that don't exist.
+- `EULA.txt`: copy of the app's `EULA.txt`.
+- `downloads/`: copies of the app's After Effects panel and Blender add-on. Replace them when those change.
+- `assets/demo/`: passes of the anime clip (960×540 loops and their first frames), `assets/demo/live/` the live-action clip.
 
-## Going Live
+## New version
 
-1. Open `site-config.js` and fill in:
-   - `links.buyUrl` (your Gumroad / Polar checkout URL)
-   - `links.downloadInstallerUrl` (your hosted `Volmean_Studio_vX.Y.Z_Setup.exe` URL)
-   - `installer.sha256` (from your CI `latest_commercial.json` `installer_sha256` field)
-   - Optionally `links.manifestUrl` (`"./latest_commercial.json"`) if you upload the finalized manifest alongside this site — the page will automatically update the displayed version, installer SHA-256, and download link whenever you ship a new build.
-2. Deploy this folder to **GitHub Pages**, **Cloudflare Pages**, Netlify, or Vercel — no build step or backend server required.
-3. For Volmean Studio's built-in tokenless commercial updater (Stage 2), you can host `latest_commercial.json`, `Volmean_Studio_vX.Y.Z_Commercial.zip`, and `Setup.exe` on the same CDN/Pages origin and set `VFX_UPDATE_MANIFEST_URL` in the private app repository to point there.
+1. `site-config.js`: `version`, `released`, `installer.filename` (and `installer.sha256` once downloads are open).
+2. `index.html`: the same version in the places that show it, a changelog entry, the date of the installer.
+3. `sitemap.xml`: `lastmod`.
+4. Raise the `?v=` number of every changed `.js`, `.css` and media file, otherwise returning visitors get the old one.
+
+## Going live
+
+1. `site-config.js`: `pricing.buyUrl`, `links.downloadInstallerUrl` and `installer.sha256`.
+2. `index.html`: remove `hidden` from the `dl-only` elements and add it to the `pre-dl` and `soon-only` ones, and give the `buy-label` texts their `data-live` wording, so the page doesn't change while it loads.
+3. `index.html`, JSON-LD: add `"availability": "https://schema.org/InStock"` to the offer.
+4. A manifest or a script from another host must be allowed in the Content-Security-Policy of `index.html`.
+
+GitHub Pages sends no headers of our own, so the security policy is a `<meta>` tag; `frame-ancestors` and HSTS settings need a host that does.

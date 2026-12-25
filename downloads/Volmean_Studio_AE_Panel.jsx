@@ -259,8 +259,8 @@
                 item.mainSource.conformFrameRate = fps;
             } catch (e) {}
         }
-        // PNG alpha is always straight (unmatted); don't let AE guess premultiplied
-        if (!asset.isMovie && item.mainSource && /\.png$/i.test(asset.file.name)) {
+        // Our colours are never multiplied by the alpha; left to guess, After Effects takes a dark pass for premultiplied
+        if (item.mainSource && !/\.exr$/i.test(asset.file.name)) {
             try {
                 if (item.mainSource.hasAlpha) {
                     item.mainSource.alphaMode = AlphaMode.STRAIGHT;
@@ -452,8 +452,8 @@
         // 2. Levels: clamp negative N*L values to [0, 1] in 16 bpc & 32 bpc
         var lvl = addEffect(parade, ["ADBE Easy Levels2", "ADBE Pro Levels2", "Levels"]);
         if (lvl) {
-            setEffect(lvl, ["Clip To Output Black"], 1);
-            setEffect(lvl, ["Clip To Output White"], 1);
+            setEffect(lvl, ["ADBE Easy Levels2-0008", "Clip To Output Black"], 1);
+            setEffect(lvl, ["ADBE Easy Levels2-0009", "Clip To Output White"], 1);
         }
 
         // 3. Tint: apply 3D light color
@@ -549,7 +549,7 @@
         if (!(comp instanceof CompItem)) {
             return "Open or select a target composition first.";
         }
-        var depthLyr = findLayer(comp, /z-depth|^depth$/i);
+        var depthLyr = findLayer(comp, /^depth$|z-depth/i);  // "$" last would hold for both in ExtendScript
         if (!depthLyr) {
             return "No Z-Depth layer found in '" + comp.name + "'. Import a pass folder with Depth first.";
         }
@@ -573,7 +573,7 @@
         mapLayer.setValue(depthLyr.index);
         // Camera Lens Blur keeps black sharp at Focal Distance 0. Near = white in the depth pass, so invert the
         // map: the nearest surfaces stay sharp and the background blurs (raise Blur Focal Distance to refocus).
-        var inv = findEffectProp(fx, function (p) { return /invert/i.test(p.name) && p.propertyValueType === PropertyValueType.OneD; });
+        var inv = findEffectProp(fx, function (p) { return /invert/i.test(p.name) || p.matchName === "ADBE Camera Lens Blur-0014"; });
         var inverted = false;
         if (inv) {
             try { inv.setValue(depthNearIsWhite ? 1 : 0); inverted = depthNearIsWhite; } catch (eInv) {}
@@ -667,7 +667,7 @@
                 return;
             }
 
-            var compFps = primaryItem.frameRate > 0 ? primaryItem.frameRate : fpsInput;
+            var compFps = primaryItem.duration > 0 ? primaryItem.frameRate : fpsInput;  // a still may say 30
             var comp = app.project.items.addComp(
                 sceneName + "_VFX_Relight",
                 primaryItem.width,
@@ -1160,8 +1160,11 @@
         };
         var lastRes = null;
 
-        var scanInfoTxt = srcCard.add("statictext", undefined, "", { multiline: true });
-        scanInfoTxt.alignment = ["fill", "top"];
+        // In a group of its own: ScriptUI brings a hidden group back to its height, but not a text
+        var statusBox = srcCard.add("group");
+        statusBox.alignment = ["fill", "top"];
+        statusBox.alignChildren = ["fill", "top"];
+        var scanInfoTxt = statusBox.add("statictext", undefined, "", { multiline: true });
         scanInfoTxt.preferredSize = [200, 30];
         setText(scanInfoTxt, C.tx2, F_SMALL);
 
@@ -1182,12 +1185,13 @@
         var modeDrop = addSegmented(row1, ["Anime / 2D", "Real Footage"], 0, "Read from the export when it has volmean_export.json");
         var row2 = fieldRow(setCard, "Color");
         var bpcDrop = addSegmented(row2, ["16 bpc", "32 bpc"], 0, "Real Footage shading is HDR: 32 bpc keeps its highlights");
-        var fpsLbl = addLabel(row2, "FPS", C.tx2, F_SMALL);
-        fpsLbl.alignment = ["right", "center"];
+        var fpsGroup = row2.add("group");
+        fpsGroup.alignment = ["right", "center"];
+        fpsGroup.spacing = 8;
+        addLabel(fpsGroup, "FPS", C.tx2, F_SMALL);
         // FPS: a borderless edit field inside a drawn field that matches the segmented controls
-        var fpsBox = row2.add("group");
+        var fpsBox = fpsGroup.add("group");
         fpsBox.orientation = "stack";
-        fpsBox.alignment = ["right", "center"];
         fpsBox.alignChildren = ["fill", "fill"];
         var fpsBg = fpsBox.add("group");
         fpsBg.preferredSize = [52, 26];
@@ -1205,10 +1209,8 @@
         fpsEdit.helpTip = "Frame rate for PNG sequences (ProRes files carry their own)";
         // The export's info file carries the frame rate; the field is only for older exports without it
         function setFpsVisible(show) {
-            fpsLbl.visible = show;
-            fpsBox.visible = show;
-            fpsLbl.maximumSize = show ? [1000, 1000] : [0, 0];
-            fpsBox.maximumSize = show ? [1000, 1000] : [0, 0];
+            fpsGroup.visible = show;
+            fpsGroup.maximumSize = show ? [1000, 1000] : [0, 0];
         }
 
         var togGroup = setCard.add("group");
@@ -1263,11 +1265,11 @@
         };
         // A floating palette keeps its first size; grow / shrink it to the content (a docked panel is sized by AE)
         function fitWindow() {
-            if (!(win instanceof Window)) {
-                return;
-            }
             try {
                 win.layout.layout(true);
+                if (!(win instanceof Window)) {
+                    return;
+                }
                 var need = win.preferredSize;
                 var mh = 0;
                 for (var k = 0; k < win.children.length; k++) {
@@ -1286,7 +1288,6 @@
             impGroup.visible = open;
             impGroup.maximumSize.height = open ? 1000 : 0;
             redraw(impHead);
-            try { win.layout.layout(true); } catch (eL) {}
             fitWindow();
         }
         makeClickable(impHead, function () { setImportOpen(!impHead.open); });
@@ -1326,10 +1327,9 @@
         // Status line takes no room when there is nothing to say
         function setStatus(msg) {
             scanInfoTxt.text = msg || "";
-            scanInfoTxt.preferredSize = [200, msg ? 30 : 0];
-            scanInfoTxt.maximumSize.height = msg ? 1000 : 0;
-            scanInfoTxt.visible = Boolean(msg);
-            try { win.layout.layout(true); } catch (eS) {}
+            statusBox.visible = Boolean(msg);
+            statusBox.maximumSize.height = msg ? 1000 : 0;
+            fitWindow();
         }
 
         function updatePassLine() {
@@ -1351,7 +1351,7 @@
                 passLine.maximumSize.height = 1000;
             }
             redraw(passLine);
-            try { win.layout.layout(true); } catch (eP) {}
+            fitWindow();
         }
 
         function refreshScan() {

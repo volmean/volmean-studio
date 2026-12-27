@@ -5,7 +5,7 @@
  * Opening the sales or the download: see "Going live" in README.md.
  */
 window.VOLMEAN_SITE_CONFIG = {
-  version: "3.10.55",
+  version: "3.10.56",
   released: "2026-12-27",
 
   // One-time purchase per numbered version: Studio 01 gets every update until Studio 02, then bug fixes.
@@ -32,7 +32,7 @@ window.VOLMEAN_SITE_CONFIG = {
   },
 
   installer: {
-    filename: "Volmean_Studio_v3.10.55_Setup.exe",
+    filename: "Volmean_Studio_v3.10.56_Setup.exe",
     sha256: ""  // installer_sha256 in latest_commercial.json
   }
 };

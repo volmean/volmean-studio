@@ -1,5 +1,5 @@
 VOLMEAN STUDIO (COMMERCIAL EDITION) - END-USER LICENSE AGREEMENT (EULA)
-Version 2.0 - Seller: Volmean Studio | Contact: volmean@gmail.com
+Version 2.1 - Seller: Volmean Studio | Contact: volmean@gmail.com
 
 IMPORTANT - READ CAREFULLY:
 By installing, copying, activating, or using Volmean Studio ("the Software"),
@@ -170,7 +170,21 @@ corresponding License Key is revoked under Section 3.3.
 
 6.7 Outputs. Images, passes, 3D meshes, relit videos, and other files you
     create with the Software belong to you, subject to the rights of others in
-    the footage you process and to the use restrictions in Section 6.3.
+    the footage you process and to the use restrictions in Sections 6.3 and 6.8.
+
+6.8 Stability AI Model (Stability AI Community License). The Normal pass of
+    live-action footage uses NormalCrafter, which is built on Stable Video
+    Diffusion XT by Stability AI. By using this feature you agree to follow the
+    Stability AI Community License (STABILITY_AI_COMMUNITY_LICENSE.txt,
+    included with the Software) and the Stability AI Acceptable Use Policy
+    (https://stability.ai/use-policy). Among other things, you may not use this
+    model or its output to create or improve any foundational generative AI
+    model. You do not have to register with Stability AI to use the Software.
+    If you use this feature commercially and you, together with your
+    affiliates, have an annual revenue of more than US $1,000,000 (or the
+    equivalent in your currency), you need your own Enterprise license from
+    Stability AI (https://stability.ai/enterprise), or you must choose another
+    Normal model in the Software.
 
 ========================================================
 7. DISCLAIMER OF WARRANTY

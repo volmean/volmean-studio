@@ -316,6 +316,8 @@ p { margin: 0; }
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.8rem;
 }
 
+.footer-meta .ai-credit { font-size: 0.6875rem; color: var(--tx-3); align-self: center; }
+
 /* Modals */
 .modal {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
